@@ -28,7 +28,7 @@ type Config struct {
 	MaxBackups int
 }
 
-// levelVar 是并发安全的日志级别变量，支持运行期热更新（如 viper 监听配置变更）。
+// levelVar 是并发安全的日志级别变量，支持运行期热更新（如 koanf 监听配置变更）。
 var levelVar = &slog.LevelVar{}
 
 // Init 初始化Logger，接收 logger 自有的 Config，不依赖任何上层配置包。

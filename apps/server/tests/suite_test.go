@@ -29,8 +29,8 @@ const testDBName = "vue_admin_test"
 func TestMain(m *testing.M) {
 	gin.SetMode(gin.TestMode)
 
-	// 1. 加载配置（与线上一致，连接信息来自 etc/config.yaml）
-	cfg, err := config.Init("../etc/config.yaml")
+	// 1. 加载配置（与线上一致，连接信息来自 etc/config.toml）
+	cfg, err := config.Init("../etc/config.toml")
 	if err != nil {
 		slog.Error("load config failed", "error", err)
 		os.Exit(1)

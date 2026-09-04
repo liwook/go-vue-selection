@@ -4,7 +4,6 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/spf13/viper"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 	"gorm.io/gorm"
@@ -34,8 +33,8 @@ func Setup(conf *config.AppConfig, db *gorm.DB) *gin.Engine {
 	trademarkRepo := repository.NewTrademarkRepo(db)
 	userRepo := repository.NewUserRepo(db)
 
-	// JWT 实例：密钥与有效期从配置注入，避免包内直接依赖全局 viper
-	jwtSvc := jwt.NewJWT(viper.GetString("auth.jwt_secret"), viper.GetInt("auth.jwt_expire"))
+	// JWT 实例：密钥与有效期从配置注入，不再依赖任何全局配置单例
+	jwtSvc := jwt.NewJWT(conf.Auth.JwtSecret, conf.Auth.JwtExpire)
 
 	userHandler := handler.NewUserHandler(service.NewUserService(userRepo, roleRepo, jwtSvc))
 	roleHandler := handler.NewRoleHandler(service.NewRoleService(roleRepo))

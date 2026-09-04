@@ -39,7 +39,7 @@ services:
       TZ: Asia/Shanghai
       # 容器内日志打到 stdout，由 docker 日志系统采集
       VUE_ADMIN_LOG_OUTPUT: "stdout"
-      # 以下环境变量覆盖 etc/config.yaml，使后端连到 compose 内的 pg
+      # 以下环境变量覆盖 etc/config.toml，使后端连到 compose 内的 pg
       VUE_ADMIN_POSTGRES_HOST: pg
       VUE_ADMIN_POSTGRES_PORT: "5432"
       VUE_ADMIN_POSTGRES_USER: postgres

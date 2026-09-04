@@ -56,9 +56,9 @@ RUN apk add --no-cache ca-certificates wget \
 # 从builder镜像中把静态文件和配置拷贝到根目录
 # 只复制应用自身配置文件，避免覆盖/搬动系统 /etc 下的只读文件（hosts/resolv.conf）
 COPY --from=builder /build/static /static
-# 克隆的代码里没有真实 config.yaml（被 .gitignore 忽略），用 example 作默认底配置。
+# 克隆的代码里没有真实 config.toml（被 .gitignore 忽略），用 example 作默认底配置。
 # 容器内 postgres 连接、日志输出、jwt_secret 等由 compose 注入的环境变量覆盖。
-COPY --from=builder /build/etc/config.yaml.example /etc/config.yaml
+COPY --from=builder /build/etc/config.toml.example /etc/config.toml
 
 # 从builder镜像中把 app 拷贝到根目录
 COPY --from=builder /build/app /app
@@ -66,7 +66,7 @@ COPY --from=builder /build/app /app
 # 将所需文件权属交给非 root 用户（app 二进制、静态资源、应用配置）
 # 注意：不要 chown 整个 /etc，其中 hosts/resolv.conf 是运行时注入的只读文件
 RUN chown -R appuser:appuser /app /static \
-    && chown appuser:appuser /etc/config.yaml
+    && chown appuser:appuser /etc/config.toml
 
 # 声明服务端口
 EXPOSE 9000
@@ -75,4 +75,4 @@ EXPOSE 9000
 USER appuser
 
 # 需要运行的命令（使用绝对路径）
-ENTRYPOINT ["/app", "-f", "/etc/config.yaml"]
+ENTRYPOINT ["/app", "-f", "/etc/config.toml"]

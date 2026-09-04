@@ -8,7 +8,7 @@ import (
 	"gorm.io/gorm"
 )
 
-// DSN 仅用于代码生成阶段连库反向生成模型，运行期配置见 config.yaml
+// DSN 仅用于代码生成阶段连库反向生成模型，运行期配置见 config.toml
 const dsn = "host=127.0.0.1 port=5432 user=postgres password=postgres123! dbname=vue_admin sslmode=disable search_path=app,public"
 
 func main() {

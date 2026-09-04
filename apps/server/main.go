@@ -166,7 +166,7 @@ func setupLogger(cfg *config.AppConfig) error {
 // parseArgs 解析命令行参数，返回配置文件路径与是否仅查看版本。
 func parseArgs() (configPath string, versionOnly bool) {
 	var showVersion bool
-	flag.StringVar(&configPath, "f", "./etc/config.yaml", "配置文件路径")
+	flag.StringVar(&configPath, "f", "./etc/config.toml", "配置文件路径")
 	flag.BoolVar(&showVersion, "v", false, "查看版本信息")
 	flag.BoolVar(&showVersion, "version", false, "查看版本信息")
 	flag.Parse()

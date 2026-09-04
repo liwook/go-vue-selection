@@ -23,7 +23,7 @@ go-vue-selection/
 ## 技术栈
 
 - 前端：Vue3 + Vite + TypeScript，UI 用 Element Plus，请求封装用 `openapi-fetch`（类型来自 Swagger 生成的 `src/api/schema.d.ts`，clone 即跑）
-- 后端：Go + Gin，接口经 Swagger 生成 OpenAPI schema，配置走 `apps/server/etc/config.yaml`（可用 `VUE_ADMIN_*` 环境变量覆盖）
+- 后端：Go + Gin，接口经 Swagger 生成 OpenAPI schema，配置走 `apps/server/etc/config.toml`（TOML 格式，由 koanf 解析，可用 `VUE_ADMIN_*` 环境变量覆盖）
 - 数据：PostgreSQL（容器化自带 18.3），前端构建为纯静态产物，由 Nginx / Docker 托管
 
 ## 环境要求
@@ -47,14 +47,14 @@ go-vue-selection/
 在**仓库根目录**执行：
 
 ```bash
-# 无需 .env：pg 密码与 jwt_secret 均已在 compose / config.yaml.example 内置默认值
+# 无需 .env：pg 密码与 jwt_secret 均已在 compose / config.toml.example 内置默认值
 # 1. 一条命令拉起 PostgreSQL + 后端(Go) + 前端(Nginx)
 docker compose up -d --build
 ```
 
 - 访问站点：<http://localhost>
 - 对外仅暴露 80（前端 Nginx），`/api` 由 Nginx 反代到后端 `server:9000`，数据库端口不对外暴露
-- 容器内使用 `etc/config.yaml.example` 作默认配置，postgres 密码与 jwt_secret 均内置默认（`postgres` / 演示密钥），**无需 `.env`、无需本地私有 `config.yaml`**；如需自定义，可用 `VUE_ADMIN_*` 环境变量覆盖（如 `VUE_ADMIN_POSTGRES_PASSWORD`、`VUE_ADMIN_AUTH_JWT_SECRET`）
+- 容器内使用 `etc/config.toml.example` 作默认配置，postgres 密码与 jwt_secret 均内置默认（`postgres` / 演示密钥），**无需 `.env`、无需本地私有 `config.toml`**；如需自定义，可用 `VUE_ADMIN_*` 环境变量覆盖（如 `VUE_ADMIN_POSTGRES_PASSWORD`、`VUE_ADMIN_AUTH_JWT_SECRET`）
 
 ### 方式二：本地开发（前后端分离，热更新）
 
@@ -67,8 +67,8 @@ cp apps/web/.env.example apps/web/.env.development
 #   然后将 .env.development 中的 API_PROXY_TARGET 改成你本地/可达的后端地址（默认 http://localhost:9000）
 
 # 3. 准备后端本地配置
-cp apps/server/etc/config.yaml.example apps/server/etc/config.yaml
-#   - 若 PG 是远程的，请把 config.yaml 的 postgres.host 改成对应的远程 IP（密码也一并对应修改）
+cp apps/server/etc/config.toml.example apps/server/etc/config.toml
+#   - 若 PG 是远程的，请把 config.toml 的 postgres.host 改成对应的远程 IP（密码也一并对应修改）
 
 # 4. 启动 PostgreSQL 容器（后端依赖 PG，需先起；无需 .env，密码有默认值 postgres）
 cd apps/server && docker compose up -d pg
