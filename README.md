@@ -28,7 +28,7 @@ go-vue-selection/
 
 ## 环境要求
 
-- Node.js ≥ 20（建议 LTS）
+- Node.js ≥ 22.12（建议 LTS，如 24.x；Vite 8 与 pnpm 11 的最低要求）
 - [pnpm](https://pnpm.io/)（`corepack enable` 或 `npm i -g pnpm`；仓库锁定 `pnpm@11.20.0`）
 - Go 1.26+
 - Docker + Docker Compose（仅容器化启动时需要）
