@@ -23,10 +23,20 @@
         <el-table-column prop="description" label="描述" />
         <el-table-column label="操作" width="220">
           <template #default="{ row }">
-            <el-button v-auth="'btn.Spu.addsku'" size="small" type="primary" @click="openAddSku(row)">
+            <el-button
+              v-auth="'btn.Spu.addsku'"
+              size="small"
+              type="primary"
+              @click="openAddSku(row)"
+            >
               添加 SKU
             </el-button>
-            <el-button v-auth="'btn.Spu.update'" size="small" :icon="Edit" @click="openSpuEdit(row)" />
+            <el-button
+              v-auth="'btn.Spu.update'"
+              size="small"
+              :icon="Edit"
+              @click="openSpuEdit(row)"
+            />
           </template>
         </el-table-column>
       </el-table>
@@ -67,9 +77,7 @@
           </el-upload>
         </el-form-item>
         <el-form-item label="销售属性">
-          <el-button :icon="Plus" @click="addSaleAttr">
-            添加销售属性
-          </el-button>
+          <el-button :icon="Plus" @click="addSaleAttr"> 添加销售属性 </el-button>
           <div v-for="(sa, i) in spuForm.spuSaleAttrList" :key="i" style="margin-top: 8px">
             <el-select v-model="sa.baseSaleAttrId" placeholder="选择属性" style="width: 180px">
               <el-option
@@ -97,12 +105,8 @@
           </div>
         </el-form-item>
       </el-form>
-      <el-button type="primary" :loading="saving" @click="saveSpu">
-        保存
-      </el-button>
-      <el-button @click="scene = 0">
-        取消
-      </el-button>
+      <el-button type="primary" :loading="saving" @click="saveSpu"> 保存 </el-button>
+      <el-button @click="scene = 0"> 取消 </el-button>
     </el-card>
 
     <!-- 场景 2：SKU 表单 -->
@@ -164,12 +168,8 @@
           </div>
         </el-form-item>
       </el-form>
-      <el-button type="primary" :loading="saving" @click="saveSku">
-        保存
-      </el-button>
-      <el-button @click="scene = 0">
-        取消
-      </el-button>
+      <el-button type="primary" :loading="saving" @click="saveSku"> 保存 </el-button>
+      <el-button @click="scene = 0"> 取消 </el-button>
     </el-card>
   </div>
 </template>

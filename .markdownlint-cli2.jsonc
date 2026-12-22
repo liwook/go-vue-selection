@@ -9,7 +9,7 @@
     "MD041": false  // 允许文件无一级标题（部分说明文档开头非标题）
   },
   "ignores": [
-    "node_modules/**",
+    "**/node_modules/**",
     "**/dist/**",
     "**/coverage/**"
   ]

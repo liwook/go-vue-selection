@@ -1,11 +1,6 @@
 <template>
   <!-- 根层用 el-menu 容器；递归子层只渲染菜单项，不重复套 el-menu -->
-  <el-menu
-    v-if="isRoot"
-    :default-active="$route.path"
-    background-color="#001529"
-    text-color="#fff"
-  >
+  <el-menu v-if="isRoot" :default-active="$route.path" background-color="#001529" text-color="#fff">
     <SideMenu :menu-list="menuList" :parent-path="parentPath" :is-root="false" />
   </el-menu>
 

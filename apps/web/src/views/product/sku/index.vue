@@ -32,11 +32,28 @@
             >
               上架
             </el-button>
-            <el-button v-else v-auth="'btn.Sku.down'" size="small" type="warning" @click="cancelSale(row)">
+            <el-button
+              v-else
+              v-auth="'btn.Sku.down'"
+              size="small"
+              type="warning"
+              @click="cancelSale(row)"
+            >
               下架
             </el-button>
-            <el-button v-auth="'btn.Sku.detail'" size="small" :icon="View" @click="openDetail(row)" />
-            <el-button v-auth="'btn.Sku.remove'" size="small" type="danger" :icon="Delete" @click="remove(row)" />
+            <el-button
+              v-auth="'btn.Sku.detail'"
+              size="small"
+              :icon="View"
+              @click="openDetail(row)"
+            />
+            <el-button
+              v-auth="'btn.Sku.remove'"
+              size="small"
+              type="danger"
+              :icon="Delete"
+              @click="remove(row)"
+            />
           </template>
         </el-table-column>
       </el-table>

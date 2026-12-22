@@ -111,15 +111,9 @@ async function confirmAssign() {
           <el-input v-model="keyword" placeholder="请输入用户名" clearable @clear="reset" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="search">
-            查询
-          </el-button>
-          <el-button @click="reset">
-            重置
-          </el-button>
-          <el-button v-auth="'btn.User.add'" type="primary" @click="addUser">
-            新增用户
-          </el-button>
+          <el-button type="primary" @click="search"> 查询 </el-button>
+          <el-button @click="reset"> 重置 </el-button>
+          <el-button v-auth="'btn.User.add'" type="primary" @click="addUser"> 新增用户 </el-button>
         </el-form-item>
       </el-form>
 
@@ -131,13 +125,28 @@ async function confirmAssign() {
         <el-table-column prop="createTime" label="创建时间" />
         <el-table-column label="操作" width="220">
           <template #default="{ row }">
-            <el-button v-auth="'btn.User.update'" size="small" type="warning" @click="openEdit(row)">
+            <el-button
+              v-auth="'btn.User.update'"
+              size="small"
+              type="warning"
+              @click="openEdit(row)"
+            >
               编辑
             </el-button>
-            <el-button v-auth="'btn.User.update'" size="small" type="primary" @click="openAssign(row)">
+            <el-button
+              v-auth="'btn.User.update'"
+              size="small"
+              type="primary"
+              @click="openAssign(row)"
+            >
               分配角色
             </el-button>
-            <el-button v-auth="'btn.User.remove'" size="small" type="danger" @click="removeUser(row)">
+            <el-button
+              v-auth="'btn.User.remove'"
+              size="small"
+              type="danger"
+              @click="removeUser(row)"
+            >
               删除
             </el-button>
           </template>
@@ -168,12 +177,8 @@ async function confirmAssign() {
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">
-          取消
-        </el-button>
-        <el-button type="primary" @click="save">
-          确定
-        </el-button>
+        <el-button @click="dialogVisible = false"> 取消 </el-button>
+        <el-button type="primary" @click="save"> 确定 </el-button>
       </template>
     </el-dialog>
 
@@ -184,12 +189,8 @@ async function confirmAssign() {
         </el-checkbox>
       </el-checkbox-group>
       <template #footer>
-        <el-button @click="assignVisible = false">
-          取消
-        </el-button>
-        <el-button type="primary" @click="confirmAssign">
-          确定
-        </el-button>
+        <el-button @click="assignVisible = false"> 取消 </el-button>
+        <el-button type="primary" @click="confirmAssign"> 确定 </el-button>
       </template>
     </el-dialog>
   </div>

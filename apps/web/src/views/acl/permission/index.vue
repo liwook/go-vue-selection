@@ -97,19 +97,40 @@ async function removeMenu(row: Menu) {
         添加菜单
       </el-button>
 
-      <el-table :data="menuTree" row-key="menuId" border default-expand-all :tree-props="{ children: 'children' }">
+      <el-table
+        :data="menuTree"
+        row-key="menuId"
+        border
+        default-expand-all
+        :tree-props="{ children: 'children' }"
+      >
         <el-table-column prop="name" label="名称" />
         <el-table-column prop="code" label="权限值" />
         <el-table-column prop="level" label="层级" width="100" />
         <el-table-column label="操作" width="320">
           <template #default="{ row }">
-            <el-button v-auth="'btn.Permission.update'" size="small" type="warning" @click="openEdit(row)">
+            <el-button
+              v-auth="'btn.Permission.update'"
+              size="small"
+              type="warning"
+              @click="openEdit(row)"
+            >
               修改
             </el-button>
-            <el-button v-auth="'btn.Permission.add'" size="small" type="primary" @click="openAdd(row)">
+            <el-button
+              v-auth="'btn.Permission.add'"
+              size="small"
+              type="primary"
+              @click="openAdd(row)"
+            >
               添加子菜单
             </el-button>
-            <el-button v-auth="'btn.Permission.remove'" size="small" type="danger" @click="removeMenu(row)">
+            <el-button
+              v-auth="'btn.Permission.remove'"
+              size="small"
+              type="danger"
+              @click="removeMenu(row)"
+            >
               删除
             </el-button>
           </template>
@@ -133,12 +154,8 @@ async function removeMenu(row: Menu) {
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">
-          取消
-        </el-button>
-        <el-button type="primary" @click="save">
-          确定
-        </el-button>
+        <el-button @click="dialogVisible = false"> 取消 </el-button>
+        <el-button type="primary" @click="save"> 确定 </el-button>
       </template>
     </el-dialog>
   </div>

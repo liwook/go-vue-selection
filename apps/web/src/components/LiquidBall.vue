@@ -17,13 +17,19 @@
 
       <!-- 水位 + 两层波浪，用 clip 裁出圆形 -->
       <g clip-path="url(#liquid-clip)">
-        <g :style="{ transform: `translateY(${(1 - clamped) * 100}%)` }" class="liquid-ball__wave-group">
+        <g
+          :style="{ transform: `translateY(${(1 - clamped) * 100}%)` }"
+          class="liquid-ball__wave-group"
+        >
           <path
-            class="liquid-ball__wave liquid-ball__wave--back" :fill="color" fill-opacity="0.5"
+            class="liquid-ball__wave liquid-ball__wave--back"
+            :fill="color"
+            fill-opacity="0.5"
             d="M0 50 Q 12.5 35 25 50 T 50 50 T 75 50 T 100 50 T 125 50 T 150 50 V100 H0 Z"
           />
           <path
-            class="liquid-ball__wave liquid-ball__wave--front" :fill="color"
+            class="liquid-ball__wave liquid-ball__wave--front"
+            :fill="color"
             d="M0 50 Q 12.5 35 25 50 T 50 50 T 75 50 T 100 50 T 125 50 T 150 50 V100 H0 Z"
           />
         </g>
@@ -34,9 +40,7 @@
     </svg>
 
     <!-- 居中百分比 -->
-    <span class="liquid-ball__label" :style="{ color: textColor }">
-      {{ percent }}%
-    </span>
+    <span class="liquid-ball__label" :style="{ color: textColor }"> {{ percent }}% </span>
   </div>
 </template>
 

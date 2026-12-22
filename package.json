@@ -5,7 +5,7 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
     "lint": "pnpm --filter web lint",
-    "lint:vue": "pnpm --filter web lint:vue",
+    "check": "pnpm --filter web check",
     "format": "pnpm --filter web format",
     "format:md": "markdownlint-cli2 --fix \"**/*.md\""
   },
@@ -19,6 +19,7 @@
     "@commitlint/config-conventional": "^21.2.0",
     "lefthook": "^2.1.10",
     "markdownlint": "^0.37.4",
-    "markdownlint-cli2": "^0.14.0"
+    "markdownlint-cli2": "^0.14.0",
+    "vite-plus": "catalog:"
   }
 }

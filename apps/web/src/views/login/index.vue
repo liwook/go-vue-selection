@@ -1,11 +1,14 @@
 <template>
   <div class="login">
     <el-form ref="loginForms" :model="loginForm" :rules="rules" class="login-form">
-      <h1 class="title">
-        登录
-      </h1>
+      <h1 class="title">登录</h1>
       <el-form-item prop="username">
-        <el-input v-model="loginForm.username" :prefix-icon="User" type="text" placeholder="用户名" />
+        <el-input
+          v-model="loginForm.username"
+          :prefix-icon="User"
+          type="text"
+          placeholder="用户名"
+        />
       </el-form-item>
       <el-form-item prop="password">
         <el-input

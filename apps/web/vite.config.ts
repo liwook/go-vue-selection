@@ -3,14 +3,14 @@ import vue from '@vitejs/plugin-vue'
 import UnpluginSvgComponent from 'unplugin-svg-component/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
-    plugins: [
+    plugins: lazyPlugins(() => [
       vue(),
       Components({
         resolvers: [ElementPlusResolver({ importStyle: 'sass' })],
@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
         dtsDir: 'src',
         preserveColor: /(welcome|logo)/, // 保留彩色 svg 的原色（不替换为 currentColor）
       }),
-    ],
+    ]),
 
     css: {
       preprocessorOptions: {

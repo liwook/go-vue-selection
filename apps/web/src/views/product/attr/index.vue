@@ -19,14 +19,23 @@
         <el-table-column prop="attrName" label="属性名称" />
         <el-table-column label="属性值">
           <template #default="{ row }">
-            <el-tag v-for="v in row.attrValueList ?? []" :key="v.attrValueId" style="margin-right: 4px">
+            <el-tag
+              v-for="v in row.attrValueList ?? []"
+              :key="v.attrValueId"
+              style="margin-right: 4px"
+            >
               {{ v.valueName }}
             </el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="160">
           <template #default="{ row }">
-            <el-button v-auth="'btn.Attr.update'" size="small" :icon="Edit" @click="openEdit(row)" />
+            <el-button
+              v-auth="'btn.Attr.update'"
+              size="small"
+              :icon="Edit"
+              @click="openEdit(row)"
+            />
             <el-popconfirm v-auth="'btn.Attr.remove'" title="确认删除?" @confirm="remove(row)">
               <template #reference>
                 <el-button size="small" type="danger" :icon="Delete" />
@@ -44,23 +53,22 @@
         </el-form-item>
         <el-form-item label="属性值">
           <div>
-            <el-button :icon="Plus" @click="addValue">
-              添加属性值
-            </el-button>
+            <el-button :icon="Plus" @click="addValue"> 添加属性值 </el-button>
             <div v-for="(v, i) in form.attrValueList" :key="i" style="margin-top: 8px">
               <el-input v-model="v.valueName" placeholder="属性值" style="width: 200px" />
-              <el-button type="danger" :icon="Delete" style="margin-left: 8px" @click="removeValue(i)" />
+              <el-button
+                type="danger"
+                :icon="Delete"
+                style="margin-left: 8px"
+                @click="removeValue(i)"
+              />
             </div>
           </div>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">
-          取消
-        </el-button>
-        <el-button type="primary" :loading="saving" @click="save">
-          确定
-        </el-button>
+        <el-button @click="dialogVisible = false"> 取消 </el-button>
+        <el-button type="primary" :loading="saving" @click="save"> 确定 </el-button>
       </template>
     </el-dialog>
   </div>

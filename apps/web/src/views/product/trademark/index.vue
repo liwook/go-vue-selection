@@ -15,7 +15,12 @@
         <el-table-column prop="createTime" label="创建时间" />
         <el-table-column label="操作" width="160">
           <template #default="{ row }">
-            <el-button v-auth="'btn.Trademark.update'" size="small" :icon="Edit" @click="openEdit(row)" />
+            <el-button
+              v-auth="'btn.Trademark.update'"
+              size="small"
+              :icon="Edit"
+              @click="openEdit(row)"
+            />
             <el-popconfirm v-auth="'btn.Trademark.remove'" title="确认删除?" @confirm="remove(row)">
               <template #reference>
                 <el-button size="small" type="danger" :icon="Delete" />
@@ -48,20 +53,18 @@
             :on-success="handleLogoSuccess"
             :before-upload="beforeLogoUpload"
           >
-            <el-button type="primary">
-              点击上传
-            </el-button>
+            <el-button type="primary"> 点击上传 </el-button>
           </el-upload>
-          <el-image v-if="form.logoUrl" :src="form.logoUrl" style="width: 80px; height: 80px; margin-left: 12px" />
+          <el-image
+            v-if="form.logoUrl"
+            :src="form.logoUrl"
+            style="width: 80px; height: 80px; margin-left: 12px"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialogVisible = false">
-          取消
-        </el-button>
-        <el-button type="primary" @click="save">
-          确定
-        </el-button>
+        <el-button @click="dialogVisible = false"> 取消 </el-button>
+        <el-button type="primary" @click="save"> 确定 </el-button>
       </template>
     </el-dialog>
   </div>

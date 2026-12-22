@@ -70,5 +70,4 @@ const greeting = computed(() => {
   aspect-ratio: 1024 / 626;
   margin: 0 auto;
 }
-
 </style>

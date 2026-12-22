@@ -8,5 +8,8 @@ allowBuilds:
 # catalog：在 workspace 级别统一管理依赖版本，避免子包版本漂移（pnpm 9+ 特性）。
 # 子包里用 "catalog:" 引用，见 9.2。
 catalog:
-  # 仅锁定跨项目通用的工程化工具版本，框架依赖（Vue/Vite等）由官方脚手架管理，避免非预期版本覆盖
-  "@biomejs/biome": ^2.5.7
+  # 仅锁定 Vite+ 工具链版本，其余框架依赖由官方脚手架管理
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
+overrides:
+  vite@*: 'catalog:'

@@ -10,7 +10,7 @@
 ```text
 go-vue-selection/
 ├── .npmrc                # 强制 pnpm（engine-strict=true）
-├── .gitattributes        # 统一换行符为 LF（配合 Biome lineEnding: lf）
+├── .gitattributes        # 统一换行符为 LF（配合 Oxfmt endOfLine: lf）
 ├── package.json          # 根编排：pnpm workspace + 跨端脚本（prepare / dev / build / lint 转发到 apps/web）
 ├── pnpm-workspace.yaml   # pnpm 工作区（apps/*）
 ├── lefthook.yml          # 统一 Git 钩子（pre-commit / commit-msg）
@@ -96,4 +96,4 @@ pnpm dev
 
 ## 文档索引
 
-分阶段的实现指南、后端分层规范等详细文档见仓库 [`apps/web/docs/`](./apps/web/docs/) 与 [`apps/server/docs/`](./apps/server/docs/) 目录；工程化配置（pnpm workspace / Biome / lefthook / commitlint）见 [`工程化配置指南.md`](./工程化配置指南.md)。
+分阶段的实现指南、后端分层规范等详细文档见仓库 [`apps/web/docs/`](./apps/web/docs/) 与 [`apps/server/docs/`](./apps/server/docs/) 目录；工程化配置（pnpm workspace / Vite+ / lefthook / commitlint）见 [`工程化配置指南.md`](./工程化配置指南.md)。

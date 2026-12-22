@@ -15,67 +15,47 @@
       <section class="col col-left">
         <div class="chart-card">
           <div class="big-number">
-            <div class="big-number__title">
-              实时游客总数
-            </div>
+            <div class="big-number__title">实时游客总数</div>
             <div class="big-number__value">
               {{ data.realTimeStats.total.toLocaleString() }}
             </div>
-            <div class="big-number__unit">
-              人
-            </div>
+            <div class="big-number__unit">人</div>
           </div>
         </div>
         <div class="chart-card">
-          <div class="chart-card__title">
-            实时游客占比
-          </div>
+          <div class="chart-card__title">实时游客占比</div>
           <LiquidBall :value="data.realTimeStats.trend" />
         </div>
         <div class="chart-card">
-          <div class="chart-card__title">
-            男女比例
-          </div>
+          <div class="chart-card__title">男女比例</div>
           <EChart :option="genderOption" />
         </div>
         <div class="chart-card">
-          <div class="chart-card__title">
-            年龄分布
-          </div>
+          <div class="chart-card__title">年龄分布</div>
           <EChart :option="ageOption" />
         </div>
       </section>
       <section class="col col-center">
         <div class="chart-card map-card">
-          <div class="chart-card__title">
-            平台高峰预警信息
-          </div>
+          <div class="chart-card__title">平台高峰预警信息</div>
           <EChart :option="mapOption" />
         </div>
         <div class="chart-card">
-          <div class="chart-card__title">
-            未来 30 天游客量趋势
-          </div>
+          <div class="chart-card__title">未来 30 天游客量趋势</div>
           <EChart :option="trendOption" />
         </div>
       </section>
       <section class="col col-right">
         <div class="chart-card">
-          <div class="chart-card__title">
-            热门景区游客量 TOP5
-          </div>
+          <div class="chart-card__title">热门景区游客量 TOP5</div>
           <EChart :option="spotOption" />
         </div>
         <div class="chart-card">
-          <div class="chart-card__title">
-            年度游客量对比
-          </div>
+          <div class="chart-card__title">年度游客量对比</div>
           <EChart :option="yearOption" />
         </div>
         <div class="chart-card">
-          <div class="chart-card__title">
-            预约渠道分布
-          </div>
+          <div class="chart-card__title">预约渠道分布</div>
           <EChart :option="channelOption" />
         </div>
       </section>
