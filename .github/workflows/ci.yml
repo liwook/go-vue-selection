@@ -44,7 +44,7 @@ jobs:
       # main.go 导入 swag 生成的 api 包（被 .gitignore 忽略），需先生成才能编译/检查
       - run: go run github.com/swaggo/swag/cmd/swag init -g main.go -o api --parseInternal
       # 配置在 server/.golangci.yml；govet 已含在 golangci-lint 中
-      - uses: golangci/golangci-lint-action@v10
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: v2.12.2
           working-directory: server
