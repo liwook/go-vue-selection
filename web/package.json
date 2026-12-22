@@ -3,7 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0",
+    "pnpm": ">=11.0.0"
+  },
   "scripts": {
+    "prepare": "lefthook install || true",
     "dev": "vp dev --open",
     "build": "vue-tsc -b && vp build",
     "build:prod": "vue-tsc -b && vp build --mode production",
@@ -12,7 +18,8 @@
     "api:gen": "swagger2openapi ../server/api/swagger.json -o src/api/openapi.json && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
     "lint": "vp lint",
     "check": "vp check",
-    "format": "vp fmt --write ."
+    "format": "vp fmt --write .",
+    "format:md": "bash -c \"cd .. && web/node_modules/.bin/markdownlint-cli2 --config .markdownlint-cli2.jsonc --fix '**/*.md'\""
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
@@ -24,17 +31,26 @@
     "vue-router": "^5.2.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.1",
+    "@commitlint/config-conventional": "^21.2.0",
     "@types/node": "^24.13.3",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/tsconfig": "^0.9.1",
+    "lefthook": "^2.1.10",
+    "markdownlint-cli2": "^0.14.0",
     "openapi-typescript": "^7.13.0",
     "sass": "^1.102.0",
     "swagger2openapi": "^7.0.8",
     "typescript": "~6.0.2",
     "unplugin-svg-component": "^0.12.6",
     "unplugin-vue-components": "^32.1.0",
-    "vite": "catalog:",
-    "vue-tsc": "^3.3.8",
-    "vite-plus": "catalog:"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1",
+    "vue-tsc": "^3.3.8"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
   }
 }

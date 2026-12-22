@@ -59,7 +59,7 @@ export const constantRoutes: RouteRecordRaw[] = [
 // 父路由【不需要 name】（过滤逻辑是「父路由靠子项存活」，不参与名字匹配）
 // 子路由的 name【用小写】，如 'user' / 'role' / 'permission' / 'attr' / ...
 // ⚠️ 命名约定：后端 GetUserInfo 返回的 routes 是 menu.code，为【大写首字母】形式
-//    （User / Role / Permission / Trademark / Attr / Category / Spu / Sku，见 apps/server/init-sql/init.sql）。
+//    （User / Role / Permission / Trademark / Attr / Category / Spu / Sku，见 server/init-sql/init.sql）。
 //    前端 name 用小写即可——filterAsyncRoute 会统一 toLowerCase() 比较，大小写不一致已被兜住，
 //    不需要把前端 name 改成大写，也不要在 mock 里写前端不存在的 name（如 'Home'，前端无此路由）。
 export const asyncRoutes: RouteRecordRaw[] = [

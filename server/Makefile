@@ -1,4 +1,4 @@
-# apps/server Makefile
+# server Makefile
 # 管理 Go 后端常用开发动作，与前端（web）解耦，不依赖 Node/pnpm。
 
 GO ?= go

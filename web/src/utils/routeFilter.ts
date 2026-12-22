@@ -1,6 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router'
 
-// 注意：被过滤的 route 是「后端返回的 menu.code 集合」（大写首字母，如 User/Role/Permission/Spu/Sku/Trademark/Attr/Category，见 apps/server/init-sql/init.sql）
+// 注意：被过滤的 route 是「后端返回的 menu.code 集合」（大写首字母，如 User/Role/Permission/Spu/Sku/Trademark/Attr/Category，见 server/init-sql/init.sql）
 // 用 toLowerCase() 兜底，前端 asyncRoutes 里的小写 name 才能匹配上。
 export function filterAsyncRoute(asyncRoute: RouteRecordRaw[], routes: string[]): RouteRecordRaw[] {
   // 小写集合只算一次，递归里复用

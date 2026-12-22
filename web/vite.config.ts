@@ -10,6 +10,45 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
+    fmt: {
+      semi: false,
+      singleQuote: true,
+      printWidth: 100,
+      tabWidth: 2,
+      useTabs: false,
+      trailingComma: 'all',
+      endOfLine: 'lf',
+      sortImports: false,
+      sortPackageJson: false,
+      ignorePatterns: [
+        '**/dist/**',
+        '**/node_modules/**',
+        '**/*.md',
+        '**/*.yml',
+        '**/*.yaml',
+        '**/*.toml',
+        '**/*.toml.example',
+        '**/*.jsonc',
+        'src/api/schema.d.ts',
+        'src/svg-component*.d.ts',
+      ],
+    },
+    lint: {
+      ignorePatterns: [
+        '**/dist/**',
+        '**/node_modules/**',
+        'src/api/schema.d.ts',
+        'src/svg-component*.d.ts',
+      ],
+      jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+      rules: {
+        'vite-plus/prefer-vite-plus-imports': 'error',
+      },
+      options: {
+        typeAware: true,
+        typeCheck: true,
+      },
+    },
     plugins: lazyPlugins(() => [
       vue(),
       Components({

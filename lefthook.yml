@@ -1,39 +1,41 @@
 pre-commit:
   # 轻量检查并行执行；Vite+ check 已覆盖格式、lint 与类型检查，不再单独跑 vue-tsc。
-  # npm_config_ignore_scripts 避免 pnpm exec 触发根 prepare(lefthook install) 的 Windows 竞态。
+  # root 只改变命令 CWD；glob 仍按 Git 仓库根计算。
   parallel: true
   commands:
     vite-check:
-      glob: "apps/web/**/*.{js,ts,vue,json,css,scss}"
+      root: "web/"
+      glob: "web/**/*.{js,ts,vue,json,css,scss}"
       skip_empty: true
       fail_text: "Vite+ 检查未通过或已自动修复，请查看输出并重新 git add 后提交。"
       env:
         npm_config_ignore_scripts: "true"
         NODE_OPTIONS: "--max-old-space-size=8192"
-      run: pnpm --filter web exec vp check --fix .
+      run: pnpm exec vp check --fix .
 
     gofmt:
-      glob: "apps/server/**/*.go"
-      cwd: apps/server
+      glob: "server/**/*.go"
+      root: "server/"
       skip_empty: true
       fail_text: "gofmt 格式化未通过，已自动修复，请重新暂存后提交。"
       run: gofmt -w .
 
     govet:
-      glob: "apps/server/**/*.go"
+      glob: "server/**/*.go"
+      root: "server/"
       skip_empty: true
       fail_text: "go vet 检查未通过，请根据上方输出修复后再提交。"
-      run: bash -c "cd apps/server && go vet ./..."
+      run: go vet ./...
 
     mdformat:
       glob: "**/*.md"
       skip_empty: true
       fail_text: "Markdown 已自动格式化，请重新暂存（git add）后提交。"
-      env:
-        npm_config_ignore_scripts: "true"
-      run: pnpm exec markdownlint-cli2 --fix {staged_files}
+      # 保持 Git 根为 CWD，直接调用 web 内的二进制，保证 {staged_files} 路径不偏移。
+      run: web/node_modules/.bin/markdownlint-cli2 --config .markdownlint-cli2.jsonc --fix {staged_files}
 
 commit-msg:
   commands:
     commitlint:
+      root: "web/"
       run: pnpm exec commitlint --edit {1}

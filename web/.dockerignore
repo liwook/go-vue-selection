@@ -1,0 +1,18 @@
+# 前端镜像构建上下文（web/）排除项
+# 目标：仅保留前端构建所需文件，避免把依赖、产物和文档拷进 builder
+
+node_modules/
+node_modules.workspace-backup/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+docs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
