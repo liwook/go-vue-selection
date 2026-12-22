@@ -41,11 +41,12 @@ server/api/swagger.yaml
 # Go 编译产物（go build 输出）
 server/bin/
 
-# ===================== 自动生成声明文件（unplugin / svg 插件生成，非手写，不入库） =====================
+# ===================== 自动生成声明文件（unplugin / svg / api:gen 生成，非手写，不入库） =====================
 web/components.d.ts
 web/auto-imports.d.ts
 web/src/svg-component.d.ts
 web/src/svg-component-global.d.ts
+web/src/api/openapi.json
 
 # ===================== 编辑器 / 系统 =====================
 .vscode/*
