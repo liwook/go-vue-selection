@@ -8,7 +8,7 @@
 
 services:
   pg:
-    image: postgres:18.3-alpine
+    image: postgres:18.7
     container_name: vue_admin_pg
     environment:
       POSTGRES_USER: postgres
@@ -16,7 +16,8 @@ services:
       POSTGRES_DB: vue_admin
       TZ: Asia/Shanghai
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # PG18+ 的 PGDATA 为 /var/lib/postgresql/18/docker，卷应挂在上一级 /var/lib/postgresql
+      - pgdata:/var/lib/postgresql
       # 首次启动（数据目录为空时）自动按字母序执行建表脚本
       - ./apps/server/init-sql/:/docker-entrypoint-initdb.d/
     healthcheck:

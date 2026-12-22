@@ -24,7 +24,7 @@ go-vue-selection/
 
 - 前端：Vue3 + Vite + TypeScript，UI 用 Element Plus，请求封装用 `openapi-fetch`（类型来自 Swagger 生成的 `src/api/schema.d.ts`，clone 即跑）
 - 后端：Go + Gin，接口经 Swagger 生成 OpenAPI schema，配置走 `apps/server/etc/config.toml`（TOML 格式，由 koanf 解析，可用 `VUE_ADMIN_*` 环境变量覆盖）
-- 数据：PostgreSQL（容器化自带 18.3），前端构建为纯静态产物，由 Nginx / Docker 托管
+- 数据：PostgreSQL（容器化自带 18.7），前端构建为纯静态产物，由 Nginx / Docker 托管
 
 ## 环境要求
 
@@ -32,7 +32,7 @@ go-vue-selection/
 - [pnpm](https://pnpm.io/)（`corepack enable` 或 `npm i -g pnpm`；仓库锁定 `pnpm@11.20.0`）
 - Go 1.26+
 - Docker + Docker Compose（仅容器化启动时需要）
-- PostgreSQL：容器化方式由 docker-compose 中的 pg 服务（postgres:18.3-alpine）提供
+- PostgreSQL：容器化方式由 docker-compose 中的 pg 服务（postgres:18.7）提供
 - 两种启动方式均依赖 PostgreSQL：方式一由 docker-compose 的 pg 服务提供；方式二可用自备实例或 docker 启动的 PG
 
 ## 快速开始
