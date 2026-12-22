@@ -103,7 +103,7 @@ pnpm dev
 
 ```bash
 cd web && pnpm check && pnpm build
-cd ../server && go vet ./... && go test ./... && go build ./...
+cd ../server && go run github.com/swaggo/swag/cmd/swag init -g main.go -o api --parseInternal && golangci-lint run ./... && go test ./... && go build ./...
 ```
 
 `.github/workflows/ci.yml` 在每次 push / PR 时并行跑前端（`pnpm check`、`pnpm build`）与后端（`go vet`、`go test`、`go build`）检查，作为合并前的兜底门禁；提交信息遵循 Conventional Commits。

@@ -3,4 +3,4 @@ package types
 import "errors"
 
 // 自定义 Error
-var CodeMenuNodeExistError = errors.New("该节点下有子节点，不可以删除")
+var ErrCodeMenuNodeExist = errors.New("该节点下有子节点，不可以删除")

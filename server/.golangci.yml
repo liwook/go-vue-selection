@@ -9,10 +9,13 @@ linters:
     - staticcheck
     - ineffassign
     - unused
-    - gofmt
     - govet
   exclusions:
     rules:
       - path: _test\.go
         linters:
           - errcheck
+
+formatters:
+  enable:
+    - gofmt

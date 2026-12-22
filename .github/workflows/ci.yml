@@ -41,8 +41,12 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      # main.go 导入 swag 生成的 api 包（被 .gitignore 忽略），需先生成才能编译
+      # main.go 导入 swag 生成的 api 包（被 .gitignore 忽略），需先生成才能编译/检查
       - run: go run github.com/swaggo/swag/cmd/swag init -g main.go -o api --parseInternal
-      - run: go vet ./...
+      # 配置在 server/.golangci.yml；govet 已含在 golangci-lint 中
+      - uses: golangci/golangci-lint-action@v10
+        with:
+          version: v2.12.2
+          working-directory: server
       - run: go test ./...
       - run: go build ./...

@@ -11,9 +11,6 @@ func newTestJWT() *JWT {
 
 func TestNewJWT(t *testing.T) {
 	j := NewJWT("secret", 24)
-	if j == nil {
-		t.Fatal("NewJWT returned nil")
-	}
 	if len(j.secret) == 0 {
 		t.Error("secret not stored")
 	}
@@ -48,7 +45,7 @@ func TestGenTokenAndParseToken(t *testing.T) {
 	if claims.Issuer != "li" {
 		t.Errorf("Issuer = %q, want %q", claims.Issuer, "li")
 	}
-	if claims.ExpiresAt == nil || claims.ExpiresAt.Time.Before(time.Now()) {
+	if claims.ExpiresAt == nil || claims.ExpiresAt.Before(time.Now()) {
 		t.Error("ExpiresAt should be in the future")
 	}
 }
