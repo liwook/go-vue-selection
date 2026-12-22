@@ -26,6 +26,12 @@ export default defineConfig({
     ],
   },
   lint: {
+    ignorePatterns: [
+      '**/dist/**',
+      '**/node_modules/**',
+      'apps/web/src/api/schema.d.ts',
+      'apps/web/src/svg-component*.d.ts',
+    ],
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: {
       'vite-plus/prefer-vite-plus-imports': 'error',
