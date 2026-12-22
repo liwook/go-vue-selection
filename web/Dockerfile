@@ -19,7 +19,7 @@ RUN corepack enable && corepack prepare pnpm@11.20.0 --activate
 RUN pnpm config set registry https://registry.npmmirror.com
 
 # 依赖层：只拷依赖清单（变化极少，会被缓存）
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # 安装依赖（命中缓存则跳过，避免每次改源码都重装）
 # 不能加 --ignore-scripts：依赖的 postinstall 负责放置平台二进制。

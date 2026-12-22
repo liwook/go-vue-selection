@@ -19,7 +19,6 @@ go-vue-selection/
 │   ├── package.json          # 前端 + 工程工具依赖
 │   ├── pnpm-lock.yaml        # 唯一前端锁文件
 │   ├── pnpm-workspace.yaml   # pnpm 11 项目级设置，不是多包 workspace
-│   ├── .npmrc
 │   ├── vite.config.ts        # Vite+ 配置（含 fmt / lint）
 │   ├── Dockerfile
 │   ├── nginx.conf
