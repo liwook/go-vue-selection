@@ -12,7 +12,6 @@ go-vue-selection/
 ├── README.md                 # 项目说明
 ├── .gitattributes            # 统一换行符为 LF
 ├── .gitignore
-├── .markdownlint-cli2.jsonc  # Markdown 检查配置
 ├── lefthook.yml              # 统一 Git 钩子（pre-commit / commit-msg）
 ├── docker-compose.yaml       # 全栈一键启动
 ├── web/                      # 唯一 JS 包

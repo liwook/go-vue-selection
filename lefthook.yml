@@ -27,13 +27,6 @@ pre-commit:
       fail_text: "go vet 检查未通过，请根据上方输出修复后再提交。"
       run: go vet ./...
 
-    mdformat:
-      glob: "**/*.md"
-      skip_empty: true
-      fail_text: "Markdown 已自动格式化，请重新暂存（git add）后提交。"
-      # 保持 Git 根为 CWD，直接调用 web 内的二进制，保证 {staged_files} 路径不偏移。
-      run: web/node_modules/.bin/markdownlint-cli2 --config .markdownlint-cli2.jsonc --fix {staged_files}
-
 commit-msg:
   commands:
     commitlint:

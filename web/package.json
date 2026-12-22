@@ -18,8 +18,7 @@
     "api:gen": "swagger2openapi ../server/api/swagger.json -o src/api/openapi.json && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
     "lint": "vp lint",
     "check": "vp check",
-    "format": "vp fmt --write .",
-    "format:md": "bash -c \"cd .. && web/node_modules/.bin/markdownlint-cli2 --config .markdownlint-cli2.jsonc --fix '**/*.md'\""
+    "format": "vp fmt --write ."
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
@@ -37,7 +36,6 @@
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/tsconfig": "^0.9.1",
     "lefthook": "^2.1.10",
-    "markdownlint-cli2": "^0.14.0",
     "openapi-typescript": "^7.13.0",
     "sass": "^1.102.0",
     "swagger2openapi": "^7.0.8",
