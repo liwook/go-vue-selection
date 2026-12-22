@@ -9,7 +9,6 @@
     "pnpm": ">=11.0.0"
   },
   "scripts": {
-    "prepare": "lefthook install || true",
     "dev": "vp dev --open",
     "build": "vue-tsc -b && vp build",
     "build:prod": "vue-tsc -b && vp build --mode production",
@@ -30,12 +29,9 @@
     "vue-router": "^5.2.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.1",
-    "@commitlint/config-conventional": "^21.2.0",
     "@types/node": "^24.13.3",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/tsconfig": "^0.9.1",
-    "lefthook": "^2.1.10",
     "openapi-typescript": "^7.13.0",
     "sass": "^1.102.0",
     "swagger2openapi": "^7.0.8",
@@ -45,10 +41,5 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
     "vite-plus": "1.11.1",
     "vue-tsc": "^3.3.8"
-  },
-  "commitlint": {
-    "extends": [
-      "@commitlint/config-conventional"
-    ]
   }
 }

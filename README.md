@@ -12,7 +12,7 @@ go-vue-selection/
 ├── README.md                 # 项目说明
 ├── .gitattributes            # 统一换行符为 LF
 ├── .gitignore
-├── lefthook.yml              # 统一 Git 钩子（pre-commit / commit-msg）
+├── .github/workflows/ci.yml  # GitHub Actions CI（前后端检查）
 ├── docker-compose.yaml       # 全栈一键启动
 ├── web/                      # 唯一 JS 包
 │   ├── package.json          # 前端 + 工程工具依赖
@@ -33,7 +33,7 @@ go-vue-selection/
 - 前端：Vue3 + Vite+ + TypeScript，UI 用 Element Plus，请求封装用 `openapi-fetch`（类型来自 Swagger 生成的 `src/api/schema.d.ts`，clone 即跑）
 - 后端：Go + Gin，接口经 Swagger 生成 OpenAPI schema，配置走 `server/etc/config.toml`（TOML 格式，由 koanf 解析，可用 `VUE_ADMIN_*` 环境变量覆盖）
 - 数据：PostgreSQL（容器化自带 18.7），前端构建为纯静态产物，由 Nginx / Docker 托管
-- 工程化：Vite+ 统一 Oxlint / Oxfmt / 类型检查 / 构建；lefthook 统一 Git 钩子
+- 工程化：Vite+ 统一 Oxlint / Oxfmt / 类型检查 / 构建；GitHub Actions CI 兜底前后端检查
 
 ## 环境要求
 
@@ -96,6 +96,17 @@ pnpm dev
 - 后端 Swagger：执行 `cd server && make swagger`，访问 <http://localhost:9000/swagger/index.html>
 
 > 本地开发没有根目录 `pnpm dev`；前端命令统一在 `web/` 内执行。
+
+## 提交前检查与 CI
+
+仓库不装本地 Git 钩子，提交/推送前请手动在本地跑一遍检查：
+
+```bash
+cd web && pnpm check && pnpm build
+cd ../server && go vet ./... && go test ./... && go build ./...
+```
+
+`.github/workflows/ci.yml` 在每次 push / PR 时并行跑前端（`pnpm check`、`pnpm build`）与后端（`go vet`、`go test`、`go build`）检查，作为合并前的兜底门禁；提交信息遵循 Conventional Commits。
 
 ## 生产部署
 

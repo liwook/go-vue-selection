@@ -23,7 +23,6 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # 安装依赖（命中缓存则跳过，避免每次改源码都重装）
 # 不能加 --ignore-scripts：依赖的 postinstall 负责放置平台二进制。
-# prepare 的 lefthook install 已容错(|| true)，容器内无 .git 也不致命。
 RUN --mount=type=cache,id=vue_admin_pnpm-store,target=/root/.pnpm-store \
     --mount=type=cache,id=vue_admin_pnpm-build,target=/root/.cache/pnpm \
     pnpm install --frozen-lockfile

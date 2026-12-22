@@ -2,4 +2,3 @@ engineStrict: true
 autoInstallPeers: true
 allowBuilds:
   '@parcel/watcher': true
-  lefthook: true
