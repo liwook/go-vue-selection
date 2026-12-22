@@ -2,7 +2,7 @@
 
 前后端同仓的**中后台脚手架**，内置 Vue3 管理后台与数据大屏（`/screen`）。前端和后端平级，仓库根不承载任何 JS 工程配置。
 
-- 前端：`web/`（Vue3 + Vite + TypeScript，工程名 `vue_admin`）
+- 前端：`web/`（Vue3 + Vite+ + TypeScript）
 - 后端：`server/`（Go + Gin），数据库：PostgreSQL
 
 ## 仓库布局
@@ -20,7 +20,7 @@ go-vue-selection/
 │   ├── pnpm-lock.yaml        # 唯一前端锁文件
 │   ├── pnpm-workspace.yaml   # pnpm 11 项目级设置，不是多包 workspace
 │   ├── .npmrc
-│   ├── vite.config.ts        # Vite + Vite+ 配置
+│   ├── vite.config.ts        # Vite+ 配置（含 fmt / lint）
 │   ├── Dockerfile
 │   ├── nginx.conf
 │   └── src/ ...
@@ -32,7 +32,7 @@ go-vue-selection/
 
 ## 技术栈
 
-- 前端：Vue3 + Vite + TypeScript，UI 用 Element Plus，请求封装用 `openapi-fetch`（类型来自 Swagger 生成的 `src/api/schema.d.ts`，clone 即跑）
+- 前端：Vue3 + Vite+ + TypeScript，UI 用 Element Plus，请求封装用 `openapi-fetch`（类型来自 Swagger 生成的 `src/api/schema.d.ts`，clone 即跑）
 - 后端：Go + Gin，接口经 Swagger 生成 OpenAPI schema，配置走 `server/etc/config.toml`（TOML 格式，由 koanf 解析，可用 `VUE_ADMIN_*` 环境变量覆盖）
 - 数据：PostgreSQL（容器化自带 18.7），前端构建为纯静态产物，由 Nginx / Docker 托管
 - 工程化：Vite+ 统一 Oxlint / Oxfmt / 类型检查 / 构建；lefthook 统一 Git 钩子
