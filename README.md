@@ -24,8 +24,7 @@ go-vue-selection/
 │   └── src/ ...
 └── server/                   # Go + Gin（handler / service / repository 分层）
     ├── go.mod  main.go
-    ├── etc/config.toml.example
-    └── docker-compose.yaml   # 仅后端 + PG
+    └── etc/config.toml.example
 ```
 
 ## 技术栈
@@ -60,7 +59,7 @@ docker compose up -d --build
 ```
 
 - 访问站点：<http://localhost>
-- 对外仅暴露 80（前端 Nginx），`/api` 由 Nginx 反代到后端 `server:9000`，数据库端口不对外暴露
+- 对外仅暴露 80（前端 Nginx），`/api` 由 Nginx 反代到后端 `server:9000`；PostgreSQL 仅绑定宿主机 `127.0.0.1:5432`（供本地开发连库，不对公网暴露）
 - 容器内使用 `etc/config.toml.example` 作默认配置，postgres 密码与 jwt_secret 均内置默认（`postgres` / 演示密钥），**无需 `.env`、无需本地私有 `config.toml`**；如需自定义，可用 `VUE_ADMIN_*` 环境变量覆盖
 
 ### 方式二：本地开发（前后端分离，热更新）
@@ -77,11 +76,11 @@ cd ..
 cp server/etc/config.toml.example server/etc/config.toml
 #   若 PG 是远程的，请把 config.toml 的 postgres.host 改成对应地址
 
-# 3. 启动 PostgreSQL 容器（后端依赖 PG）
-cd server
+# 3. 启动 PostgreSQL 容器（后端依赖 PG，根 compose 的 pg 仅绑定 127.0.0.1:5432）
 docker compose up -d pg
 
-# 4. 后端本地运行（沿用上一步的 server 目录）
+# 4. 后端本地运行
+cd server
 swag init -g main.go -o api --parseInternal
 go run .
 
