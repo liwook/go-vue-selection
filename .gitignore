@@ -33,7 +33,7 @@ server/etc/config.toml
 # 集成测试上传产物（文件上传用例生成的 static 目录）
 server/tests/static/
 
-# swag 生成的 OpenAPI 文档（由 make swagger 生成，非手写）
+# swag 生成的 OpenAPI 文档（由 swag init 生成，非手写）
 server/api/docs.go
 server/api/swagger.json
 server/api/swagger.yaml

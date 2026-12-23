@@ -92,7 +92,7 @@ pnpm dev
 
 - 前端开发服务器：<http://localhost:5173>
 - 后端健康检查：<http://localhost:9000/health>
-- 后端 Swagger：执行 `cd server && make swagger`，访问 <http://localhost:9000/swagger/index.html>
+- 后端 Swagger：执行 `cd server && go run github.com/swaggo/swag/cmd/swag init -g main.go -o api --parseInternal`，访问 <http://localhost:9000/swagger/index.html>
 
 > 本地开发没有根目录 `pnpm dev`；前端命令统一在 `web/` 内执行。
 
