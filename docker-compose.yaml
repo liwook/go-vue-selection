@@ -15,9 +15,10 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: vue_admin
       TZ: Asia/Shanghai
-    volumes:
-      # 对外暴露 5432，供远程/本机开发连库（默认密码 postgres，生产请改强密码并限制来源）
+    # 对外暴露 5432，供远程/本机开发连库（默认密码 postgres，生产请改强密码并限制来源）
+    ports:
       - "5432:5432"
+    volumes:
       # PG18+ 的 PGDATA 为 /var/lib/postgresql/18/docker，卷应挂在上一级 /var/lib/postgresql
       - pgdata:/var/lib/postgresql
       # 首次启动（数据目录为空时）自动按字母序执行建表脚本
