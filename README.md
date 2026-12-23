@@ -54,7 +54,6 @@ go-vue-selection/
 在**仓库根目录**执行：
 
 ```bash
-# 无需 .env：pg 密码与 jwt_secret 均已在 compose / config.toml.example 内置默认值
 docker compose up -d --build
 ```
 
