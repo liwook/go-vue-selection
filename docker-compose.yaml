@@ -3,8 +3,8 @@
 #   docker compose up -d --build
 # 说明：无需 .env 文件，pg 密码与 jwt_secret 均内置默认值（postgres / 演示密钥）。
 # 访问：http://localhost  （管理后台，/screen 为大屏）
-# 说明：对外仅暴露 80（前端 Nginx），/api 由 Nginx 反代到 server:9000；
-#       PostgreSQL 仅绑定宿主机 127.0.0.1:5432（供本地开发连库，不对公网暴露）。
+# 说明：对外暴露 80（前端 Nginx）与 5432（PostgreSQL，供远程开发机连库）；
+#       /api 由 Nginx 反代到 server:9000。5432 使用默认演示密码，生产部署请改强密码并用防火墙限制来源。
 
 services:
   pg:
@@ -16,8 +16,8 @@ services:
       POSTGRES_DB: vue_admin
       TZ: Asia/Shanghai
     volumes:
-      # 仅绑定本机回环，供本地开发（go run .）连库；不对外网暴露
-      - "127.0.0.1:5432:5432"
+      # 对外暴露 5432，供远程/本机开发连库（默认密码 postgres，生产请改强密码并限制来源）
+      - "5432:5432"
       # PG18+ 的 PGDATA 为 /var/lib/postgresql/18/docker，卷应挂在上一级 /var/lib/postgresql
       - pgdata:/var/lib/postgresql
       # 首次启动（数据目录为空时）自动按字母序执行建表脚本
