@@ -60,10 +60,6 @@ Thumbs.db
 npm-debug.log*
 pnpm-debug.log*
 
-# ===================== 工具缓存 =====================
-# golangci-lint 缓存
-.golangci-cache/
-
 # ===================== IDE / 工具数据 =====================
 # CodeBuddy 内部数据目录
 .codebuddy/
