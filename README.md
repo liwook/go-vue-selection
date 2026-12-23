@@ -65,27 +65,22 @@ docker compose up -d --build
 ### 方式二：本地开发（前后端分离，热更新）
 
 ```bash
-# 1. 安装前端依赖（web 是唯一 JS 包）
-cd web
-pnpm install
-cp .env.example .env.development
-#   然后将 .env.development 中的 API_PROXY_TARGET 改成你本地/可达的后端地址（默认 http://localhost:9000）
-cd ..
-
-# 2. 准备后端本地配置
-cp server/etc/config.toml.example server/etc/config.toml
-#   若 PG 是远程的，请把 config.toml 的 postgres.host 改成对应地址
-
-# 3. 启动 PostgreSQL 容器（后端依赖 PG，根 compose 的 pg 暴露 5432；若 PG 在远程服务器，把 config.toml 的 postgres.host 改成该服务器地址）
+# 在仓库根目录执行
+# 1. 启动 PostgreSQL 容器
 docker compose up -d pg
 
-# 4. 后端本地运行
+# 2. 准备后端本地配置并运行
+cp server/etc/config.toml.example server/etc/config.toml
+#   若 PG 是远程的，请把 config.toml 的 postgres.host 改成对应地址
 cd server
 swag init -g main.go -o api --parseInternal
 go run .
 
-# 5. 另开终端启动前端开发服务器（5173）
+# 3. 另开终端：安装前端依赖并启动开发服务器（5173）
 cd web
+pnpm install
+cp .env.example .env.development
+#   然后将 .env.development 中的 API_PROXY_TARGET 改成你本地/可达的后端地址（默认 http://localhost:9000）
 pnpm dev
 #   访问 http://localhost:5173，默认账号见开头
 ```
