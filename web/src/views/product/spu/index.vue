@@ -78,7 +78,12 @@
         <el-form-item label="销售属性">
           <el-button :icon="Plus" @click="addSaleAttr"> 添加销售属性 </el-button>
           <div v-for="(sa, i) in spuForm.spuSaleAttrList" :key="i" style="margin-top: 8px">
-            <el-select v-model="sa.baseSaleAttrId" placeholder="选择属性" style="width: 180px">
+            <el-select
+              v-model="sa.baseSaleAttrId"
+              placeholder="选择属性"
+              style="width: 180px"
+              @change="onSaleAttrChange(i)"
+            >
               <el-option
                 v-for="b in baseSaleAttrList"
                 :key="b.saleAttrId"
@@ -176,11 +181,13 @@
 <script setup lang="ts">
 import { Edit, Plus } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
+import { storeToRefs } from 'pinia'
 import { reactive, ref } from 'vue'
 import { client } from '@/api/client'
 import type { components } from '@/api/schema'
 import CategoryCascader from '@/components/CategoryCascader.vue'
 import { useCrudTable } from '@/composables/useCrudTable'
+import { useUserStore } from '@/store/modules/user'
 
 type Spu = components['schemas']['types.Spu']
 type Trademark = components['schemas']['types.Trademark']
@@ -190,7 +197,8 @@ type Attr = components['schemas']['types.Attr']
 type SkuInfo = components['schemas']['types.SkuInfo']
 type SkuImgDTO = components['schemas']['types.SkuImgDTO']
 
-const token = localStorage.getItem('token') ?? ''
+// 从 store 取响应式 token：重登/失效后上传请求头自动同步
+const { token } = storeToRefs(useUserStore())
 
 const c1Id = ref('')
 const c2Id = ref('')
@@ -234,7 +242,14 @@ async function loadTmList() {
   tmList.value = (await client.GET('/api/v1/product/trademark/all')).data?.data ?? []
 }
 
+// 清空对象所有键，避免「编辑后新增」残留 spuId 等主键导致误走 PUT
+function clearObject(target: object) {
+  const record = target as Record<string, unknown>
+  for (const k of Object.keys(record)) delete record[k]
+}
+
 async function openSpuAdd() {
+  clearObject(spuForm)
   Object.assign(spuForm, {
     spuName: '',
     description: '',
@@ -251,7 +266,8 @@ async function openSpuAdd() {
 }
 
 async function openSpuEdit(row: Spu) {
-  Object.assign(spuForm, { ...row, spuSaleAttrList: [...(row.spuSaleAttrList ?? [])] })
+  clearObject(spuForm)
+  Object.assign(spuForm, JSON.parse(JSON.stringify(row)) as Partial<Spu>)
   spuImgList.value =
     (
       await client.GET('/api/v1/product/spu/{spuId}/images', {
@@ -268,10 +284,24 @@ function addSaleAttr() {
   spuForm.spuSaleAttrList?.push({ baseSaleAttrId: '', saleAttrName: '', spuSaleAttrValueList: [] })
   saleNewValues.value.push('')
 }
+
+// 选择销售属性时同步填充 saleAttrName，供 SKU 表单展示
+function onSaleAttrChange(i: number) {
+  const sa = spuForm.spuSaleAttrList?.[i]
+  if (!sa) return
+  sa.saleAttrName =
+    baseSaleAttrList.value.find((b) => b.saleAttrId === sa.baseSaleAttrId)?.name ?? ''
+  sa.spuSaleAttrValueList = []
+  saleNewValues.value[i] = ''
+}
 function addSaleAttrValue(i: number) {
   const v = saleNewValues.value[i]?.trim()
-  if (!v) return
-  spuForm.spuSaleAttrList?.[i]?.spuSaleAttrValueList?.push({ saleAttrValueName: v })
+  const sa = spuForm.spuSaleAttrList?.[i]
+  if (!v || !sa) return
+  sa.spuSaleAttrValueList?.push({
+    baseSaleAttrId: sa.baseSaleAttrId,
+    saleAttrValueName: v,
+  })
   saleNewValues.value[i] = ''
 }
 
@@ -293,21 +323,27 @@ async function saveSpu() {
     }
     ElMessage.success('保存成功')
     scene.value = 0
-    fetchList()
+    await fetchList()
   } finally {
     saving.value = false
   }
 }
 
 async function openAddSku(row: Spu) {
+  clearObject(skuForm)
   Object.assign(skuForm, {
     spuId: row.spuId,
     tmId: row.tmId,
     category3Id: row.category3Id,
+    skuName: '',
+    priceCent: 0,
+    weightMg: 0,
     skuImageList: [],
     skuAttrValueList: [],
     skuSaleAttrValueList: [],
   })
+  priceYuan.value = ''
+  weightGram.value = ''
   skuImgList.value =
     (
       await client.GET('/api/v1/product/spu/{spuId}/images', {
@@ -315,7 +351,12 @@ async function openAddSku(row: Spu) {
       })
     ).data?.data ?? []
   skuForm.skuImageList = skuImgList.value.map(
-    (x) => ({ imgUrl: x.imgUrl, imgName: x.imgName ?? '' }) as SkuImgDTO,
+    (x, idx) =>
+      ({
+        imgUrl: x.imgUrl,
+        imgName: x.imgName ?? '',
+        isDefault: idx === 0 ? '1' : '0',
+      }) as SkuImgDTO,
   )
   defaultSkuImg.value = skuImgList.value[0]?.imgUrl ?? ''
   attrList.value =
@@ -356,14 +397,20 @@ async function saveSku() {
     ElMessage.warning('请填写 SKU 名称')
     return
   }
-  skuForm.priceCent = Math.round(Number(priceYuan.value) * 100)
-  skuForm.weightMg = Math.round(Number(weightGram.value) * 1000)
+  const price = Number(priceYuan.value)
+  const weight = Number(weightGram.value)
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(weight) || weight <= 0) {
+    ElMessage.warning('请填写有效的价格与重量')
+    return
+  }
+  skuForm.priceCent = Math.round(price * 100)
+  skuForm.weightMg = Math.round(weight * 1000)
   saving.value = true
   try {
     await client.POST('/api/v1/product/sku', { body: skuForm as SkuInfo })
     ElMessage.success('保存成功')
     scene.value = 0
-    fetchList()
+    await fetchList()
   } finally {
     saving.value = false
   }
@@ -371,6 +418,10 @@ async function saveSku() {
 
 function setDefaultImg(url: string) {
   defaultSkuImg.value = url
+  // 同步默认图标记到提交数据，避免仅前端高亮而后端收不到 isDefault
+  for (const img of skuForm.skuImageList ?? []) {
+    img.isDefault = img.imgUrl === url ? '1' : '0'
+  }
 }
 
 function handleSpuImg(res: { data?: string }) {

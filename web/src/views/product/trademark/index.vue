@@ -72,14 +72,17 @@
 <script setup lang="ts">
 import { Delete, Edit, Plus } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
+import { storeToRefs } from 'pinia'
 import { onMounted } from 'vue'
 import { client } from '@/api/client'
 import type { components } from '@/api/schema'
 import { useCrudTable } from '@/composables/useCrudTable'
+import { useUserStore } from '@/store/modules/user'
 
 type Trademark = components['schemas']['types.Trademark']
 
-const token = localStorage.getItem('token') ?? ''
+// 从 store 取响应式 token：重登/失效后上传请求头自动同步，不再使用 setup 时的静态快照
+const { token } = storeToRefs(useUserStore())
 
 const {
   list,

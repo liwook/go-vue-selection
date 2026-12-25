@@ -95,14 +95,18 @@ const dialogVisible = ref(false)
 const saving = ref(false)
 const form = ref<Partial<Attr>>({ attrValueList: [] })
 
+// 请求序号：快速切换分类时丢弃过期响应
+let loadSeq = 0
+
 async function loadAttr() {
+  const seq = ++loadSeq
   if (!c3Id.value) {
     list.value = []
     return
   }
   loading.value = true
   try {
-    list.value =
+    const rows =
       (
         await client.GET('/api/v1/product/attr/{category1Id}/{category2Id}/{category3Id}', {
           params: {
@@ -110,12 +114,15 @@ async function loadAttr() {
           },
         })
       ).data?.data ?? []
+    if (seq === loadSeq) list.value = rows
+  } catch {
+    /* 中间件已提示 */
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
 
-watch([c1Id, c2Id, c3Id], loadAttr)
+watch([c1Id, c2Id, c3Id], () => void loadAttr())
 
 function openAdd() {
   form.value = { attrName: '', attrValueList: [], categoryId: c3Id.value }

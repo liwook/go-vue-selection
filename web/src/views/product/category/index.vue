@@ -64,12 +64,17 @@ const addLabel = computed(() => (addLevel.value === 2 ? '二级分类' : '三级
 // 一级分类由系统预置，无新增接口；选了一级才能新增二级，选二级才能新增三级
 const canAdd = computed(() => addLevel.value >= 2)
 
+// 请求序号：快速切换分类时丢弃过期响应，避免旧列表覆盖新列表
+let loadSeq = 0
+
 async function loadTable() {
+  const seq = ++loadSeq
   loading.value = true
   try {
+    let rows: (Category2 | Category3)[] = []
     if (c2Id.value) {
       // 选了二级 → 列出该二级下的三级分类（可能为空的初始状态也能直接新增三级）
-      tableData.value =
+      rows =
         (
           await client.GET('/api/v1/product/category3/{category2Id}', {
             params: { path: { category2Id: c2Id.value } },
@@ -77,21 +82,22 @@ async function loadTable() {
         ).data?.data ?? []
     } else if (c1Id.value) {
       // 选了一级 → 列出该一级下的二级分类
-      tableData.value =
+      rows =
         (
           await client.GET('/api/v1/product/category2/{category1Id}', {
             params: { path: { category1Id: c1Id.value } },
           })
         ).data?.data ?? []
-    } else {
-      tableData.value = []
     }
+    if (seq === loadSeq) tableData.value = rows
+  } catch {
+    /* 中间件已提示 */
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
 
-watch([c1Id, c2Id, c3Id], loadTable)
+watch([c1Id, c2Id, c3Id], () => void loadTable())
 
 function openAdd() {
   name.value = ''

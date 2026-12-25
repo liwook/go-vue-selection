@@ -52,7 +52,7 @@
               size="small"
               type="danger"
               :icon="Delete"
-              @click="remove(row)"
+              @click="removeSku(row)"
             />
           </template>
         </el-table-column>
@@ -116,7 +116,7 @@
 
 <script setup lang="ts">
 import { Delete, View } from '@element-plus/icons-vue'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { ref } from 'vue'
 import { client } from '@/api/client'
 import type { components } from '@/api/schema'
@@ -139,13 +139,28 @@ const detailVisible = ref(false)
 const detail = ref<ResponseSkuInfo | null>(null)
 
 async function openDetail(row: SkuInfo) {
-  detail.value =
-    (
-      await client.GET('/api/v1/product/sku/{skuId}', {
-        params: { path: { skuId: String(row.skuId) } },
-      })
-    ).data?.data ?? null
-  detailVisible.value = true
+  try {
+    detail.value =
+      (
+        await client.GET('/api/v1/product/sku/{skuId}', {
+          params: { path: { skuId: String(row.skuId) } },
+        })
+      ).data?.data ?? null
+    if (detail.value) detailVisible.value = true
+  } catch {
+    /* 中间件已提示 */
+  }
+}
+
+async function removeSku(row: SkuInfo) {
+  try {
+    await ElMessageBox.confirm(`确定删除 SKU「${row.skuName ?? ''}」吗？`, '提示', {
+      type: 'warning',
+    })
+  } catch {
+    return
+  }
+  await remove(row)
 }
 
 async function onSale(row: SkuInfo) {

@@ -51,34 +51,44 @@ const c3List = ref<Category3[]>([])
 async function loadC1() {
   c1List.value = (await client.GET('/api/v1/product/category1')).data?.data ?? []
 }
+// 请求序号：快速切换上级分类时丢弃过期响应，避免旧结果覆盖新列表
+let c2Seq = 0
+let c3Seq = 0
+
 async function loadC2(category1Id: string) {
-  c2List.value =
+  const seq = ++c2Seq
+  const data =
     (
       await client.GET('/api/v1/product/category2/{category1Id}', {
         params: { path: { category1Id } },
       })
     ).data?.data ?? []
+  if (seq === c2Seq) c2List.value = data
 }
 async function loadC3(category2Id: string) {
-  c3List.value =
+  const seq = ++c3Seq
+  const data =
     (
       await client.GET('/api/v1/product/category3/{category2Id}', {
         params: { path: { category2Id } },
       })
     ).data?.data ?? []
+  if (seq === c3Seq) c3List.value = data
 }
 
-function onC1Change(val?: string) {
+// 仅清空下级状态，加载统一交给 watch(c1)/watch(c2)，避免 @change 与 watch 重复发请求
+function onC1Change() {
+  c2Seq++
+  c3Seq++
   c2.value = ''
   c3.value = ''
   c2List.value = []
   c3List.value = []
-  if (val) loadC2(val)
 }
-function onC2Change(val?: string) {
+function onC2Change() {
+  c3Seq++
   c3.value = ''
   c3List.value = []
-  if (val) loadC3(val)
 }
 function onC3Change() {
   /* c3 变化由 v-model 同步给父组件 */
@@ -86,12 +96,12 @@ function onC3Change() {
 
 onMounted(loadC1)
 
-// 外部回填：c1/c2/c3 已有值时逐级加载
-watch(c1, async (val) => {
-  if (val && !c2List.value.length) await loadC2(val)
+// 统一由 model 变化驱动逐级加载（含外部回填场景），每个层级只发一次请求
+watch(c1, (val) => {
+  if (val) void loadC2(val)
 })
-watch(c2, async (val) => {
-  if (val && !c3List.value.length) await loadC3(val)
+watch(c2, (val) => {
+  if (val) void loadC3(val)
 })
 
 // 暴露给父组件在新增完成后重置
