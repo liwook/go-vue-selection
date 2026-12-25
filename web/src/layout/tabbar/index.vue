@@ -12,6 +12,7 @@
 import { ElNotification } from 'element-plus'
 import { computed, onMounted } from 'vue'
 import { useUserStore } from '@/store/modules/user'
+import { getGreeting } from '@/utils/greeting'
 import Breadcrumb from './breadcrumb/index.vue'
 import Setting from './setting/index.vue'
 import Userinfo from './userinfo/index.vue'
@@ -19,16 +20,7 @@ import Userinfo from './userinfo/index.vue'
 const userStore = useUserStore()
 
 const displayName = computed(() => userStore.name || 'admin')
-
-// 按当前小时计算问候语（与下拉里的逻辑一致）
-const greeting = computed(() => {
-  const hour = new Date().getHours()
-  if (hour < 6) return '凌晨好'
-  if (hour < 12) return '早上好'
-  if (hour < 14) return '中午好'
-  if (hour < 18) return '下午好'
-  return '晚上好'
-})
+const greeting = computed(getGreeting)
 
 // 模块级标志：整页生命周期内只弹一次（避免 HMR / 重复挂载重复弹）
 let notified = false

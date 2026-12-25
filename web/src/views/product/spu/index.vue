@@ -68,7 +68,7 @@
             :action="'/api/v1/product/fileUpload'"
             :headers="{ Authorization: `Bearer ${token}` }"
             :on-success="handleSpuImg"
-            :before-upload="beforeImg"
+            :before-upload="beforeImageUpload"
           >
             <el-icon><Plus /></el-icon>
           </el-upload>
@@ -186,6 +186,7 @@ import type { components } from '@/api/schema'
 import CategoryCascader from '@/components/CategoryCascader.vue'
 import { useCrudTable } from '@/composables/useCrudTable'
 import { useUserStore } from '@/store/modules/user'
+import { beforeImageUpload } from '@/utils/upload'
 
 type Spu = components['schemas']['types.Spu']
 type Trademark = components['schemas']['types.Trademark']
@@ -424,16 +425,5 @@ function setDefaultImg(url: string) {
 
 function handleSpuImg(res: { data?: string }) {
   if (res.data) spuImgList.value.push({ imgUrl: res.data, imgName: '' })
-}
-function beforeImg(raw: File) {
-  if (!['image/jpeg', 'image/png'].includes(raw.type)) {
-    ElMessage.error('只能上传 jpg / png 图片')
-    return false
-  }
-  if (raw.size / 1024 > 800) {
-    ElMessage.error('图片大小不能超过 800KB')
-    return false
-  }
-  return true
 }
 </script>

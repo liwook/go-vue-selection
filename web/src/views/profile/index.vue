@@ -30,14 +30,13 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
+import settings from '@/settings'
 import { useUserStore } from '@/store/modules/user'
 
 const userStore = useUserStore()
 const { avatar } = storeToRefs(userStore)
 
-// 默认头像兜底（与首页保持一致）
-const defaultAvatar = `${import.meta.env.BASE_URL}chopper.jpeg`
-const avatarUrl = computed(() => avatar.value || defaultAvatar)
+const avatarUrl = computed(() => avatar.value || settings.defaultAvatar)
 </script>
 
 <style scoped lang="scss">

@@ -26,22 +26,14 @@ import { SwitchButton, User } from '@element-plus/icons-vue'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/modules/user'
+import { getGreeting } from '@/utils/greeting'
 
 const userStore = useUserStore()
 const router = useRouter()
 
 // 显示名：取用户昵称 name，未登录/接口未通（空字符串）时兜底 admin
 const displayName = computed(() => userStore.name || 'admin')
-
-// 时间段问候语（5 档，与首页保持一致）
-const greeting = computed(() => {
-  const hour = new Date().getHours()
-  if (hour < 6) return '凌晨好'
-  if (hour < 12) return '早上好'
-  if (hour < 14) return '中午好'
-  if (hour < 18) return '下午好'
-  return '晚上好'
-})
+const greeting = computed(getGreeting)
 
 // 个人信息：跳到 layout 下 /profile（hidden: true，不出现在左侧菜单）
 const goProfile = () => router.push('/profile')
