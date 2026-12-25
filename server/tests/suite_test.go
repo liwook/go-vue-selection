@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 
@@ -14,7 +15,6 @@ import (
 	"github.com/liwook/go-vue-selection/pkg/snowflake"
 	"github.com/liwook/go-vue-selection/repository"
 	"github.com/liwook/go-vue-selection/router"
-	"github.com/liwook/go-vue-selection/seed"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/driver/postgres"
@@ -23,7 +23,7 @@ import (
 
 const testDBName = "vue_admin_test"
 
-// TestMain 是集成测试的入口：自动建库 → 建表(init.sql) → 灌种子数据(seed) →
+// TestMain 是集成测试的入口：自动建库 → 按序执行 init-sql/*.sql（建表/字典/演示数据）→
 // 进程内用 httptest 拉起真实 router，供所有用例复用。
 // 完全不触碰真实业务库 vue_admin，隔离在 vue_admin_test 里。
 func TestMain(m *testing.M) {
@@ -36,7 +36,7 @@ func TestMain(m *testing.M) {
 		os.Exit(1)
 	}
 
-	// 2. 初始化雪花 ID（seed 依赖）
+	// 2. 初始化雪花 ID（业务写库依赖）
 	if err := snowflake.Init(cfg.SnowFlake.MachineID); err != nil {
 		slog.Error("init snowflake failed", "error", err)
 		os.Exit(1)
@@ -52,7 +52,7 @@ func TestMain(m *testing.M) {
 	testPg := cfg.Postgres
 	testPg.DbName = testDBName
 
-	// 5. 连接测试库，自动跑 init.sql 建表 + seed 灌数据
+	// 5. 连接测试库，自动按文件名顺序执行 init-sql/*.sql（建表/字典/演示数据）
 	db, err := repository.Init(&testPg)
 	if err != nil {
 		slog.Error("connect test database failed", "error", err)
@@ -62,10 +62,6 @@ func TestMain(m *testing.M) {
 
 	if err := setupSchema(db); err != nil {
 		slog.Error("setup schema failed", "error", err)
-		os.Exit(1)
-	}
-	if err := seed.Init(db); err != nil {
-		slog.Error("seed failed", "error", err)
 		os.Exit(1)
 	}
 
@@ -112,25 +108,36 @@ func ensureTestDatabase(pg config.PostgresConfig) error {
 	return nil
 }
 
-// setupSchema 读取 init-sql/init.sql 并按语句拆分执行，完成建表/触发器/外键/字典数据。
+// setupSchema 按文件名顺序读取 init-sql/*.sql（init.sql 建表/字典/触发器/外键，
+// seed.sql 演示数据）并按语句拆分执行，与 PG /docker-entrypoint-initdb.d/ 行为一致。
 // 注意保护 $$ 包裹的 plpgsql 函数体内的分号，避免被错误拆分。
 func setupSchema(db *gorm.DB) error {
-	sqlPath := filepath.Join("..", "init-sql", "init.sql")
-	content, err := os.ReadFile(sqlPath)
+	files, err := filepath.Glob(filepath.Join("..", "init-sql", "*.sql"))
 	if err != nil {
-		return fmt.Errorf("read init.sql: %w", err)
+		return fmt.Errorf("glob init-sql: %w", err)
+	}
+	sort.Strings(files)
+	if len(files) == 0 {
+		return fmt.Errorf("no sql files found in init-sql")
 	}
 
-	for _, stmt := range splitSQL(string(content)) {
-		stmt = strings.TrimSpace(stmt)
-		if stmt == "" {
-			continue
+	for _, f := range files {
+		content, err := os.ReadFile(f)
+		if err != nil {
+			return fmt.Errorf("read %s: %w", f, err)
 		}
-		if err := db.Exec(stmt).Error; err != nil {
-			return fmt.Errorf("exec init.sql statement failed: %w\nstmt: %s", err, stmt)
+		for _, stmt := range splitSQL(string(content)) {
+			stmt = strings.TrimSpace(stmt)
+			if stmt == "" {
+				continue
+			}
+			if err := db.Exec(stmt).Error; err != nil {
+				return fmt.Errorf("exec %s statement failed: %w\nstmt: %s", f, err, stmt)
+			}
 		}
+		slog.Info("init sql executed", "file", filepath.Base(f))
 	}
-	slog.Info("init.sql executed, schema ready")
+	slog.Info("schema and seed data ready")
 	return nil
 }
 

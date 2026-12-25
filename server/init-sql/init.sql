@@ -30,7 +30,7 @@ CREATE TABLE app.attr (
 );
 CREATE INDEX idx_attr_category_id ON app.attr (category_id);
 COMMENT ON TABLE app.attr IS '平台属性（三级分类下的规格属性）';
--- 注：attr 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：attr 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table attr_value
@@ -46,7 +46,7 @@ CREATE TABLE app.attr_value (
 );
 CREATE INDEX idx_attr_value_attr_id ON app.attr_value (attr_id);
 COMMENT ON TABLE app.attr_value IS '平台属性值';
--- 注：attr_value 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：attr_value 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table category1
@@ -270,7 +270,7 @@ CREATE TABLE app.sale_attr_value (
 );
 CREATE INDEX idx_sale_attr_value_spu_id ON app.sale_attr_value (spu_id);
 COMMENT ON TABLE app.sale_attr_value IS '销售属性值';
--- 注：sale_attr_value 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：sale_attr_value 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table sku
@@ -297,7 +297,7 @@ COMMENT ON TABLE app.sku IS '商品 SKU（库存量单位）';
 COMMENT ON COLUMN app.sku.price_cent IS '价格，单位：分（最小货币单位，cents）';
 COMMENT ON COLUMN app.sku.weight_mg IS '重量，单位：毫克（最小重量单位，milligrams）';
 COMMENT ON COLUMN app.sku.is_sale IS '是否上架（true=上架，false=下架）';
--- 注：sku 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：sku 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table sku_attr_value
@@ -316,7 +316,7 @@ CREATE INDEX idx_sku_attr_value_sku_id ON app.sku_attr_value (sku_id);
 CREATE INDEX idx_sku_attr_value_attr_id ON app.sku_attr_value (attr_id);
 CREATE INDEX idx_sku_attr_value_attr_value_id ON app.sku_attr_value (attr_value_id);
 COMMENT ON TABLE app.sku_attr_value IS 'SKU 与平台属性值关联';
--- 注：sku_attr_value 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：sku_attr_value 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table sku_image
@@ -335,7 +335,7 @@ CREATE TABLE app.sku_image (
 CREATE INDEX idx_sku_image_sku_id ON app.sku_image (sku_id);
 COMMENT ON TABLE app.sku_image IS 'SKU 图片';
 COMMENT ON COLUMN app.sku_image.is_default IS '是否默认图片（true=默认，false=否）';
--- 注：sku_image 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：sku_image 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table sku_sale_attr_value
@@ -352,7 +352,7 @@ CREATE TABLE app.sku_sale_attr_value (
 CREATE INDEX idx_sku_sale_attr_value_sku_id ON app.sku_sale_attr_value (sku_id);
 CREATE INDEX idx_sku_sale_attr_value_sale_attr_value_id ON app.sku_sale_attr_value (sale_attr_value_id);
 COMMENT ON TABLE app.sku_sale_attr_value IS 'SKU 与销售属性值关联';
--- 注：sku_sale_attr_value 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：sku_sale_attr_value 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table spu
@@ -373,7 +373,7 @@ CREATE INDEX idx_spu_tm_id ON app.spu (tm_id);
 COMMENT ON TABLE app.spu IS '商品 SPU（标准化产品单元）';
 --
 -- Dumping data for table spu
--- 注：spu 为业务演示数据，使用雪花ID，由代码 seed（seed/demo.go）生成，此处不写死。
+-- 注：spu 为业务演示数据，使用雪花ID，见 seed.sql（保留机器号 1023 预生成），此处不写死。
 
 -- =========================================================
 -- Table structure for table spu_image_list
@@ -392,7 +392,7 @@ CREATE INDEX idx_spu_image_list_spu_id ON app.spu_image_list (spu_id);
 COMMENT ON TABLE app.spu_image_list IS 'SPU 图片';
 --
 -- Dumping data for table spu_image_list
--- 注：spu_image_list 为业务演示数据，使用雪花ID，由代码 seed（seed/demo.go）生成，此处不写死。
+-- 注：spu_image_list 为业务演示数据，使用雪花ID，见 seed.sql（保留机器号 1023 预生成），此处不写死。
 
 -- =========================================================
 -- Table structure for table spu_sale_attr
@@ -409,7 +409,7 @@ CREATE TABLE app.spu_sale_attr (
 );
 CREATE INDEX idx_spu_sale_attr_spu_id ON app.spu_sale_attr (spu_id);
 COMMENT ON TABLE app.spu_sale_attr IS 'SPU 与销售属性关联';
--- 注：spu_sale_attr 初始数据由代码 seed 生成（雪花ID），见 seed 包。
+-- 注：spu_sale_attr 初始数据见 seed.sql（雪花ID，保留机器号 1023 预生成）。
 
 -- =========================================================
 -- Table structure for table trademark
@@ -449,7 +449,7 @@ CREATE TABLE app.users (
 );
 COMMENT ON TABLE app.users IS '系统用户';
 COMMENT ON COLUMN app.users.status IS '账号状态（true=正常，false=禁用/锁定），默认正常';
--- 注：users / user_role 的初始数据改为由代码 seed 生成（user_id 使用雪花ID），
+-- 注：users / user_role 的初始数据见 seed.sql（user_id 使用雪花ID，保留机器号 1023 预生成），
 --     不再在此硬编码，避免与线上雪花算法生成的 ID 不一致。
 
 -- =========================================================
@@ -466,7 +466,7 @@ CREATE TABLE app.user_role (
 CREATE INDEX idx_user_role_user_id ON app.user_role (user_id);
 CREATE INDEX idx_user_role_role_id ON app.user_role (role_id);
 COMMENT ON TABLE app.user_role IS '用户-角色关联';
--- 注：user_role 的初始关联由代码 seed 生成（见 seed 包）。
+-- 注：user_role 的初始关联见 seed.sql。
 
 -- =========================================================
 -- update_time 自动更新触发器

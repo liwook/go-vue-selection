@@ -17,7 +17,6 @@ import (
 	"github.com/liwook/go-vue-selection/pkg/translation"
 	"github.com/liwook/go-vue-selection/repository"
 	"github.com/liwook/go-vue-selection/router"
-	"github.com/liwook/go-vue-selection/seed"
 
 	// 导入由 swag 生成的 OpenAPI 文档包，将 SwaggerInfo 注入运行时，
 	// 使 /swagger/*any 路由能展示接口文档。生成物位于 api/ 目录。
@@ -44,7 +43,7 @@ var version = "dev"
 /*
 主函数，负责初始化应用程序的各个组件并启动HTTP服务器
 包括配置加载、日志初始化、数据库连接、雪花ID生成器、校验器翻译、
-种子数据初始化、路由注册以及服务的优雅关闭等功能
+路由注册以及服务的优雅关闭等功能
 */
 func main() {
 	// 0. 解析命令行参数（含 -v/--version）
@@ -84,12 +83,6 @@ func main() {
 	// 5. 初始化gin框架内置校验器的翻译器
 	if err := translation.InitTrans("zh"); err != nil {
 		fmt.Printf("init validator trans failed, err:%v \n", err)
-		return
-	}
-
-	// 5.5 初始化种子数据（基础用户/角色 + 商城演示数据，各自幂等）
-	if err := seed.Init(db); err != nil {
-		fmt.Printf("seed failed, err:%v\n", err)
 		return
 	}
 

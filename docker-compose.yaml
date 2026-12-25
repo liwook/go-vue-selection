@@ -21,7 +21,7 @@ services:
     volumes:
       # PG18+ 的 PGDATA 为 /var/lib/postgresql/18/docker，卷应挂在上一级 /var/lib/postgresql
       - pgdata:/var/lib/postgresql
-      # 首次启动（数据目录为空时）自动按字母序执行建表脚本
+      # 首次启动（数据目录为空时）自动按文件名顺序执行 init.sql（建表/字典）与 seed.sql（演示数据）
       - ./server/init-sql/:/docker-entrypoint-initdb.d/
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d vue_admin"]
