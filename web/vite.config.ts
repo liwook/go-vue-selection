@@ -105,7 +105,8 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/api': {
-          target: env.API_PROXY_TARGET, // 复用 .env 里的地址，不重复维护 IP
+          // 复用 .env 里的地址；缺少 .env.development 时兜底本地后端，避免 undefined 导致代理报错
+          target: env.API_PROXY_TARGET || 'http://localhost:9000',
           changeOrigin: true,
           // 不 rewrite：保留 /api 前缀，转发到后端即 /api/v1/...
         },
