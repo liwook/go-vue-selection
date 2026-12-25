@@ -5,7 +5,7 @@
         <el-avatar :size="96" :src="avatarUrl" />
         <div class="text">
           <h2>{{ greeting }}，{{ userStore.name || '游客' }}</h2>
-          <p>欢迎使用选课管理系统</p>
+          <p>欢迎使用甄选后台管理系统</p>
         </div>
       </div>
     </el-card>

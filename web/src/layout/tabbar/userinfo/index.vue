@@ -30,8 +30,8 @@ import { useUserStore } from '@/store/modules/user'
 const userStore = useUserStore()
 const router = useRouter()
 
-// 显示名：取用户昵称 name，未登录/接口未通时兜底 admin
-const displayName = computed(() => userStore.name ?? 'admin')
+// 显示名：取用户昵称 name，未登录/接口未通（空字符串）时兜底 admin
+const displayName = computed(() => userStore.name || 'admin')
 
 // 时间段问候语（5 档，与首页保持一致）
 const greeting = computed(() => {

@@ -13,6 +13,22 @@ const router = createRouter({
 // 白名单：免登录也能访问的页面
 const whiteList = ['/login', '/404']
 
+// 收集所有动态路由的 name（含父级与 404 兜底），退出再登录时先清理旧路由，
+// 避免重复 addRoute 累积同名/无名的重复路由记录。
+function collectRouteNames(routes: RouteRecordRaw[]): string[] {
+  return routes.flatMap((route) => [
+    ...(route.name ? [String(route.name)] : []),
+    ...(route.children ? collectRouteNames(route.children) : []),
+  ])
+}
+const dynamicRouteNames = [...collectRouteNames(asyncRoutes), 'not-found']
+
+function removeDynamicRoutes() {
+  for (const name of dynamicRouteNames) {
+    if (router.hasRoute(name)) router.removeRoute(name)
+  }
+}
+
 // 路由前置守卫（全局）：负责鉴权 + 动态挂载权限路由
 // Vue Router 5 推荐使用 `return` 式返回导航结果，取代已废弃的 `next()` 回调式
 router.beforeEach(async (to) => {
@@ -35,6 +51,9 @@ router.beforeEach(async (to) => {
         // 按后端 routes 过滤异步路由
         const userAsyncRoute = filterAsyncRoute(asyncRoutes, userStore.menuRoutes as string[])
 
+        // 先清理上一次登录挂载的动态路由（无 name 的重复 addRoute 不会被自动去重）
+        removeDynamicRoutes()
+
         // 逐个 addRoute（动态挂载）
         userAsyncRoute.forEach((route: RouteRecordRaw) => {
           router.addRoute(route)
@@ -49,7 +68,7 @@ router.beforeEach(async (to) => {
       }
 
       return true
-    } catch (_error) {
+    } catch {
       // 获取用户信息失败（token 失效等）→ 清登录态跳登录
       // 注意：若拦截器已对鉴权错误兜底清过登录态，这里 clearAuth 幂等无副作用。
       // 对于非鉴权错误（如 500），也清登录态回登录页，避免卡在受限页面。

@@ -1,7 +1,17 @@
 // 主题色工具：把选中的主色写入根元素的 CSS 变量，驱动 Element Plus 整体换肤
 // 用法：setPrimaryColor('#1677ff')
 
+import { ref } from 'vue'
+
 const PRIMARY_COLOR_KEY = 'go-vue-selection-primary-color'
+
+// 暗黑模式状态集中管理，避免侧栏菜单与顶栏开关各自维护导致状态不同步
+export const isDark = ref(document.documentElement.classList.contains('dark'))
+
+export function setDark(enabled: boolean) {
+  isDark.value = enabled
+  document.documentElement.classList.toggle('dark', enabled)
+}
 
 // 统一解析任意颜色为 rgb 元组；支持 #fff / #ffffff / rgb(...) / rgba(...)
 export function parseColor(color: string): [number, number, number] {

@@ -56,7 +56,8 @@ export const constantRoutes: RouteRecordRaw[] = [
 ]
 
 // 异步路由：需要权限，登录后按用户 routes 动态挂载
-// 父路由【不需要 name】（过滤逻辑是「父路由靠子项存活」，不参与名字匹配）
+// 父路由的 name（acl / product）只用于退出再登录时 removeRoute 清理旧路由，
+// 不参与权限过滤——过滤逻辑是「父路由靠子项存活」。
 // 子路由的 name【用小写】，如 'user' / 'role' / 'permission' / 'attr' / ...
 // ⚠️ 命名约定：后端 GetUserInfo 返回的 routes 是 menu.code，为【大写首字母】形式
 //    （User / Role / Permission / Trademark / Attr / Category / Spu / Sku，见 server/init-sql/init.sql）。
@@ -65,6 +66,7 @@ export const constantRoutes: RouteRecordRaw[] = [
 export const asyncRoutes: RouteRecordRaw[] = [
   {
     path: '/acl',
+    name: 'acl',
     component: () => import('@/layout/index.vue'),
     meta: { title: '权限管理', icon: 'Lock' },
     children: [
@@ -90,6 +92,7 @@ export const asyncRoutes: RouteRecordRaw[] = [
   },
   {
     path: '/product',
+    name: 'product',
     component: () => import('@/layout/index.vue'),
     meta: { title: '商品管理', icon: 'Goods' },
     children: [
@@ -130,6 +133,7 @@ export const asyncRoutes: RouteRecordRaw[] = [
 // 任意路由：必须最后 addRoute，做 404 兜底
 export const anyRoute: RouteRecordRaw = {
   path: '/:pathMatch(.*)*',
+  name: 'not-found',
   redirect: '/404',
   meta: { hidden: true },
 }

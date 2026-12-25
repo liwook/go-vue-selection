@@ -1,12 +1,17 @@
 <template>
   <!-- 根层用 el-menu 容器；递归子层只渲染菜单项，不重复套 el-menu -->
-  <el-menu v-if="isRoot" :default-active="$route.path" background-color="#001529" text-color="#fff">
+  <el-menu
+    v-if="isRoot"
+    :default-active="$route.path"
+    :background-color="isDark ? '#141414' : '#001529'"
+    :text-color="isDark ? '#e5eaf3' : '#fff'"
+  >
     <SideMenu :menu-list="menuList" :parent-path="parentPath" :is-root="false" />
   </el-menu>
 
   <template v-else>
     <template v-for="item in menuList" :key="item.path">
-      <!-- 叶子节点（无 children 或只有一个 child）：直接渲染菜单项 -->
+      <!-- 叶子节点（可见 children 为 0 或 1）：直接渲染菜单项 -->
       <el-menu-item
         v-if="isLeaf(item) && !leaf(item).meta?.hidden"
         :index="resolvePath(leaf(item).path)"
@@ -16,9 +21,9 @@
         <span>{{ leaf(item).meta?.title }}</span>
       </el-menu-item>
 
-      <!-- 多子节点：渲染可展开子菜单 -->
+      <!-- 多个可见子节点：渲染可展开子菜单 -->
       <el-sub-menu
-        v-else-if="item.children && item.children.length > 1 && item.meta?.title"
+        v-else-if="visibleChildren(item).length > 1 && item.meta?.title"
         :index="resolvePath(item.path)"
       >
         <template #title>
@@ -26,7 +31,7 @@
           <span>{{ item.meta?.title }}</span>
         </template>
         <SideMenu
-          :menu-list="item.children"
+          :menu-list="visibleChildren(item)"
           :parent-path="resolvePath(item.path)"
           :is-root="false"
         />
@@ -39,6 +44,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 import { useRouter } from 'vue-router'
 import { getRouteIcon } from '@/utils/icons'
+import { isDark } from '@/utils/theme'
 
 // 给递归组件起名字，才能在自己模板里用 <SideMenu> 调用自己
 defineOptions({ name: 'SideMenu' })
@@ -55,11 +61,18 @@ const props = withDefaults(
 
 const $router = useRouter()
 
-// 叶子判断：没有子节点，或只有一个子节点（这种会“折叠”成菜单项展示）
-const isLeaf = (item: RouteRecordRaw) => !item.children || item.children.length <= 1
+// 先过滤 hidden 子项（如 '/' 下的 profile），否则容器路由会被误判为多子节点而整块跳过
+const visibleChildren = (item: RouteRecordRaw) =>
+  (item.children ?? []).filter((child) => !child.meta?.hidden)
 
-// 取出真正要展示的那个节点：单子节点时返回它的 child，否则返回自身
-const leaf = (item: RouteRecordRaw) => (item.children?.length === 1 ? item.children[0] : item)
+// 叶子判断：可见子节点为 0 或 1（单个子节点会“折叠”成菜单项展示）
+const isLeaf = (item: RouteRecordRaw) => visibleChildren(item).length <= 1
+
+// 取出真正要展示的那个节点：单可见子节点时返回它，否则返回自身
+const leaf = (item: RouteRecordRaw) => {
+  const children = visibleChildren(item)
+  return children.length === 1 ? children[0] : item
+}
 
 // 拼完整路径：绝对路径直接用，相对路径拼上父级路径
 const resolvePath = (path: string) =>

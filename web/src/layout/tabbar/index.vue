@@ -18,7 +18,7 @@ import Userinfo from './userinfo/index.vue'
 
 const userStore = useUserStore()
 
-const displayName = computed(() => userStore.name ?? 'admin')
+const displayName = computed(() => userStore.name || 'admin')
 
 // 按当前小时计算问候语（与下拉里的逻辑一致）
 const greeting = computed(() => {

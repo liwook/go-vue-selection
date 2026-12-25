@@ -7,9 +7,9 @@
       </el-icon>
     </el-tooltip>
 
-    <!-- 暗黑模式：切 html.dark 类 -->
+    <!-- 暗黑模式：切 html.dark 类，状态由 utils/theme 共享给侧栏菜单 -->
     <el-tooltip :content="isDark ? '亮色模式' : '暗黑模式'" placement="bottom">
-      <el-icon class="layout-setting-icon" @click="toggleDark">
+      <el-icon class="layout-setting-icon" @click="setDark(!isDark)">
         <component :is="isDark ? Sunny : Moon" />
       </el-icon>
     </el-tooltip>
@@ -26,10 +26,8 @@
 <script setup lang="ts">
 import { FullScreen, Moon, Sunny } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-import { getStoredPrimaryColor, setPrimaryColor } from '@/utils/theme'
+import { getStoredPrimaryColor, isDark, setDark, setPrimaryColor } from '@/utils/theme'
 
-// 用当前 DOM 上的 dark 类初始化，避免刷新后开关状态与页面不同步（可选接 localStorage 持久化）
-const isDark = ref(document.documentElement.classList.contains('dark'))
 // 初始化为持久化主题色，避免刷新后选择器显示与页面实际不一致
 const primaryColor = ref(getStoredPrimaryColor())
 
@@ -42,12 +40,6 @@ const toggleFullscreen = () => {
   } else {
     document.exitFullscreen()
   }
-}
-
-const toggleDark = () => {
-  isDark.value = !isDark.value
-  // 第二个参数强制设置类是否存在（而不是单纯 toggle），状态更可控
-  document.documentElement.classList.toggle('dark', isDark.value)
 }
 
 const changePrimary = (color: string | null) => {
