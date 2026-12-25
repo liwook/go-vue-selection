@@ -58,12 +58,11 @@ func (m *menuService) SaveMenu(ctx context.Context, p *types.ParamMenuSave) (err
 	}
 
 	menuId := snowflake.GenID()
-	pid := idconv.ToInt64Safe(p.ParentID)
 	// 2. 生成一个菜单实例
 	menu := &model.Menu{
 		MenuID: menuId, // 原生 int64
 		Name:   p.Name,
-		Pid:    &pid,
+		Pid:    new(idconv.ToInt64Safe(p.ParentID)),
 		Code:   &p.CODE,
 		ToCode: nil,
 		Type:   int32(p.TYPE),
@@ -81,12 +80,11 @@ func (m *menuService) SaveMenu(ctx context.Context, p *types.ParamMenuSave) (err
 }
 
 func (m *menuService) UpdateMenu(ctx context.Context, p *types.ParamMenuUpdate) (err error) {
-	pid := idconv.ToInt64Safe(p.ParentID)
 	// 构造一个菜单实例
 	menu := &model.Menu{
 		MenuID: idconv.ToInt64Safe(p.MenuID),
 		Name:   p.Name,
-		Pid:    &pid,
+		Pid:    new(idconv.ToInt64Safe(p.ParentID)),
 		Code:   &p.CODE,
 		Level:  int32(p.LEVEL),
 	}

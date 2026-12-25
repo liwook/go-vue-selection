@@ -7,14 +7,11 @@ import (
 	"github.com/liwook/go-vue-selection/types"
 )
 
-func strPtr(s string) *string { return &s }
-func int64Ptr(i int64) *int64 { return &i }
-
 func TestDerefStr(t *testing.T) {
 	if got := derefStr(nil); got != "" {
 		t.Errorf("derefStr(nil) = %q, want empty", got)
 	}
-	if got := derefStr(strPtr("hi")); got != "hi" {
+	if got := derefStr(new("hi")); got != "hi" {
 		t.Errorf("derefStr = %q, want hi", got)
 	}
 }
@@ -23,7 +20,7 @@ func TestDerefInt64(t *testing.T) {
 	if got := derefInt64(nil); got != 0 {
 		t.Errorf("derefInt64(nil) = %d, want 0", got)
 	}
-	if got := derefInt64(int64Ptr(7)); got != 7 {
+	if got := derefInt64(new(int64(7))); got != 7 {
 		t.Errorf("derefInt64 = %d, want 7", got)
 	}
 }
@@ -71,10 +68,9 @@ func TestModelToCategory3(t *testing.T) {
 }
 
 func TestModelToMenu(t *testing.T) {
-	pid := int64(5)
 	r := &model.Menu{
-		MenuID: 10, Pid: &pid, Name: "系统管理",
-		Code: strPtr("sys"), ToCode: strPtr("tc"),
+		MenuID: 10, Pid: new(int64(5)), Name: "系统管理",
+		Code: new("sys"), ToCode: new("tc"),
 		Type: 1, Status: true, Level: 2,
 	}
 	got := modelToMenu(r)
@@ -118,7 +114,7 @@ func TestModelToMenuList(t *testing.T) {
 }
 
 func TestModelToRole(t *testing.T) {
-	r := &model.Role{RoleID: 7, RoleName: "admin", Remark: strPtr("超级管理员")}
+	r := &model.Role{RoleID: 7, RoleName: "admin", Remark: new("超级管理员")}
 	got := modelToRole(r)
 	if got.RoleID != "7" || got.RoleName != "admin" || got.Remark != "超级管理员" {
 		t.Errorf("got = %+v", got)
@@ -134,11 +130,11 @@ func TestModelToRole_NilRemark(t *testing.T) {
 }
 
 func TestModelToUser(t *testing.T) {
-	phone := "13800000000"
-	avatar := "http://x/a.png"
+	const phone = "13800000000"
+	const avatar = "http://x/a.png"
 	r := &model.User{
-		UserID: 100, Username: "u1", Password: "pwd", Name: strPtr("用户一"),
-		Phone: &phone, Avatar: &avatar, Status: true,
+		UserID: 100, Username: "u1", Password: "pwd", Name: new("用户一"),
+		Phone: new(phone), Avatar: new(avatar), Status: true,
 	}
 	got := modelToUser(r)
 	if got.UserID != "100" || got.Username != "u1" || got.Password != "pwd" {
@@ -170,9 +166,9 @@ func TestModelToUser_NilOptionals(t *testing.T) {
 }
 
 func TestModelToResponseUser(t *testing.T) {
-	phone := "13900000000"
+	const phone = "13900000000"
 	r := &model.User{
-		UserID: 200, Username: "u3", Name: strPtr("用户三"), Phone: &phone, Status: false,
+		UserID: 200, Username: "u3", Name: new("用户三"), Phone: new(phone), Status: false,
 	}
 	got := modelToResponseUser(r)
 	want := types.ResponseUser{
@@ -184,7 +180,7 @@ func TestModelToResponseUser(t *testing.T) {
 }
 
 func TestModelToTrademark(t *testing.T) {
-	r := &model.Trademark{TmID: 50, TmName: "Nike", LogoURL: strPtr("http://logo/n.png")}
+	r := &model.Trademark{TmID: 50, TmName: "Nike", LogoURL: new("http://logo/n.png")}
 	got := modelToTrademark(r)
 	if got.TmID != "50" || got.TmName != "Nike" || got.LogoUrl != "http://logo/n.png" {
 		t.Errorf("got = %+v", got)

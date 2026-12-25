@@ -50,7 +50,7 @@ func TestGenID_Uniqueness(t *testing.T) {
 	}
 	const n = 1000
 	seen := make(map[int64]struct{}, n)
-	for i := 0; i < n; i++ {
+	for range n {
 		id := GenID()
 		if _, ok := seen[id]; ok {
 			t.Fatalf("duplicate ID generated: %d", id)

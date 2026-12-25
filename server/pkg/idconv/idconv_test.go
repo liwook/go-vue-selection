@@ -30,8 +30,8 @@ func TestToStrPtr(t *testing.T) {
 		in   *int64
 		want string
 	}{
-		{"non-nil", int64Ptr(42), "42"},
-		{"zero value ptr", int64Ptr(0), "0"},
+		{"non-nil", new(int64(42)), "42"},
+		{"zero value ptr", new(int64(0)), "0"},
 		{"nil -> empty", nil, ""},
 	}
 	for _, tt := range tests {
@@ -91,5 +91,3 @@ func TestToInt64Safe(t *testing.T) {
 		})
 	}
 }
-
-func int64Ptr(v int64) *int64 { return &v }

@@ -143,8 +143,7 @@ func (s *skuService) SaveSkuInfo(ctx context.Context, skuInfo *types.SkuInfo) er
 		for _, image := range skuInfo.SkuImageList {
 			var spuImageID *int64
 			if image.SpuImageID != "" {
-				v := idconv.ToInt64Safe(image.SpuImageID)
-				spuImageID = &v
+				spuImageID = new(idconv.ToInt64Safe(image.SpuImageID))
 			}
 			skuImageList = append(skuImageList, &model.SkuImage{
 				ImageID:    snowflake.GenID(), // 原生 int64
