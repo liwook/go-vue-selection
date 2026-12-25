@@ -23,7 +23,7 @@ app.component('SvgIcon', SvgIcon)
 // 注册 pinia（必须在 router 之前，守卫里 useUserStore() 才能拿到激活的实例）
 app.use(createPinia())
 
-// 全局注册按钮级权限指令 v-auth（指令内部在 mounted 时 useUserStore()，pinia 已就绪）
+// 全局注册按钮级权限指令 v-auth（指令内部在 mounted/updated 时 useUserStore()，pinia 已就绪）
 app.directive('auth', auth)
 
 // 注册路由
