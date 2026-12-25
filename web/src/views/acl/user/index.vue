@@ -153,11 +153,10 @@ async function confirmAssign() {
         </el-table-column>
       </el-table>
 
-      <el-pagination
-        v-model:current-page="pageNo"
+      <TablePagination
+        v-model:page-no="pageNo"
         v-model:page-size="pageSize"
         :total="total"
-        :page-sizes="[5, 10, 20]"
         layout="prev, pager, next, jumper, ->, sizes, total"
         @change="fetchList"
       />
