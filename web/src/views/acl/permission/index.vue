@@ -24,7 +24,8 @@ onMounted(fetchMenu)
 
 // 清空表单所有键，避免上次编辑残留的 menuId / children 影响新增或提交
 function clearForm() {
-  for (const k of Object.keys(form)) delete form[k]
+  const target = form as Record<string, unknown>
+  for (const k of Object.keys(target)) delete target[k]
 }
 
 function openAdd(parent?: Menu) {

@@ -38,7 +38,8 @@
       <section class="col col-center">
         <div class="chart-card map-card">
           <div class="chart-card__title">平台高峰预警信息</div>
-          <EChart :option="mapOption" />
+          <EChart v-if="mapReady" :option="mapOption" />
+          <div v-else class="map-loading">地图加载中...</div>
         </div>
         <div class="chart-card">
           <div class="chart-card__title">未来 30 天游客量趋势</div>
@@ -64,17 +65,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import EChart from '@/components/EChart.vue'
 import echarts, { type EChartsOption, type TopLevelFormatterParams } from '@/components/echarts'
 import LiquidBall from '@/components/LiquidBall.vue'
-import chinaJson from './china.json'
 import { useScreenData } from './useScreenData'
 
-// 注册中国地图：必须放在模块顶层（import 后立即执行），
-// 确保在子组件 EChart 的 onMounted 调用 setOption 之前地图已注册，否则地图空白。
-echarts.registerMap('china', chinaJson as Parameters<typeof echarts.registerMap>[1])
+// 中国地图 GeoJSON 近 1MB，改为动态 import 拆成独立 chunk，避免首屏即下载；
+// 注册完成后再挂载地图 EChart，确保初始化时地图已可用（不早于 registerMap）。
+const mapReady = ref(false)
+void import('./china.json').then(({ default: chinaJson }) => {
+  echarts.registerMap('china', chinaJson as Parameters<typeof echarts.registerMap>[1])
+  mapReady.value = true
+})
 
 const { data } = useScreenData()
 const $router = useRouter()
@@ -385,6 +389,15 @@ const channelOption = computed<EChartsOption>(() => ({
 
 .map-card {
   flex: 1.4;
+}
+
+.map-loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9fd3ff;
+  font-size: 14px;
 }
 
 .chart-card :deep(.e-chart) {

@@ -75,7 +75,11 @@ const assignVisible = ref(false)
 const menuTree = ref<Menu[]>([])
 const checkedKeys = ref<string[]>([])
 const currentRoleId = ref('')
-const treeRef = ref<{ setCheckedKeys: (keys: string[]) => void }>()
+const treeRef = ref<{
+  setCheckedKeys: (keys: string[]) => void
+  getCheckedKeys: () => (string | number)[]
+  getHalfCheckedKeys: () => (string | number)[]
+}>()
 
 // 递归收集所有 select===true 的 menuId（含父节点，后端去重）
 function collectSelected(nodes: Menu[] | undefined, acc: string[]): string[] {

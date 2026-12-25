@@ -2,21 +2,17 @@
   <div class="liquid-ball" :style="{ width: size + 'px', height: size + 'px' }">
     <svg viewBox="0 0 100 100" class="liquid-ball__svg">
       <defs>
-        <!-- 圆形裁剪，把波浪裁成球内区域 -->
-        <clipPath id="liquid-clip">
+        <!-- 圆形裁剪，把波浪裁成球内区域；useId 保证同页多实例 id 不冲突 -->
+        <clipPath :id="clipId">
           <circle cx="50" cy="50" r="48" />
         </clipPath>
-        <linearGradient id="liquid-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" :stop-color="color" stop-opacity="0.9" />
-          <stop offset="100%" :stop-color="color" stop-opacity="0.5" />
-        </linearGradient>
       </defs>
 
       <!-- 球底（未填充部分） -->
       <circle cx="50" cy="50" r="48" class="liquid-ball__bg" />
 
       <!-- 水位 + 两层波浪，用 clip 裁出圆形 -->
-      <g clip-path="url(#liquid-clip)">
+      <g :clip-path="`url(#${clipId})`">
         <g
           :style="{ transform: `translateY(${(1 - clamped) * 100}%)` }"
           class="liquid-ball__wave-group"
@@ -45,7 +41,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
+
+const uid = useId()
+const clipId = `liquid-clip-${uid}`
 
 const props = withDefaults(
   defineProps<{

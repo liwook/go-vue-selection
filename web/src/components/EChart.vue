@@ -18,7 +18,7 @@ let observer: ResizeObserver | null = null
 onMounted(() => {
   if (!el.value) return
   chart = echarts.init(el.value)
-  chart.setOption(props.option)
+  chart.setOption(props.option, true)
 
   // 用 ResizeObserver 观察图表容器自身尺寸变化（列宽因 flex 重排时也能即时自适应）
   observer = new ResizeObserver(() => {
@@ -31,7 +31,8 @@ onMounted(() => {
 watch(
   () => props.option,
   (opt) => {
-    chart?.setOption(opt)
+    // notMerge：option 结构变化时清除旧 series，避免残留旧图表
+    chart?.setOption(opt, true)
   },
   { deep: true },
 )
