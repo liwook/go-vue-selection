@@ -50,9 +50,10 @@ const $route = useRoute()
 const loading = ref(false)
 const loginForms = ref<FormInstance>()
 
+// 不预填演示账号密码，避免生产环境泄露默认凭据
 const loginForm = ref({
-  username: 'admin',
-  password: '123456',
+  username: '',
+  password: '',
 })
 
 const rules = ref<FormRules<typeof loginForm.value>>({
@@ -80,16 +81,19 @@ async function login() {
       username: loginForm.value.username,
       password: loginForm.value.password,
     })
-    // 登录成功：跳转到 redirect 或首页
-    const redirect = ($route.query.redirect as string) || '/home'
-    $router.push(redirect)
+    // 登录成功：只接受站内绝对路径，避免 query.redirect 造成开放重定向
+    const raw = $route.query.redirect
+    const redirect =
+      typeof raw === 'string' &&
+      raw.startsWith('/') &&
+      !raw.startsWith('//') &&
+      !raw.startsWith('/login')
+        ? raw
+        : '/home'
+    await $router.push(redirect)
     ElNotification({ type: 'success', message: '登录成功' })
-  } catch (error) {
-    // 登录失败（业务码非200 / HTTP 错误）：client 已弹过提示，这里可补一条
-    ElNotification({
-      type: 'error',
-      message: error instanceof Error ? error.message : '登录失败',
-    })
+  } catch {
+    /* 登录失败：client 中间件已弹错误提示，不再重复提示 */
   } finally {
     loading.value = false
   }

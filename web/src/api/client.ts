@@ -19,6 +19,20 @@ function isAtLogin() {
   return location.hash.startsWith('#/login') || location.pathname === '/login'
 }
 
+// 鉴权失效统一兜底：清登录态 + 跳登录页；
+// 已在登录页时默认静默（避免旧 token 请求失败弹窗），登录请求本身 401 时仍需提示。
+function handleAuthExpired(silentAtLogin = true) {
+  const wasAtLogin = isAtLogin()
+  useUserStore().clearAuth()
+  redirectToLogin()
+  if (!wasAtLogin || !silentAtLogin) {
+    ElMessage({
+      type: 'warning',
+      message: wasAtLogin ? '登录失败，请检查用户名或密码' : '登录已过期，请重新登录',
+    })
+  }
+}
+
 // 走 vite 的 /api 代理（见 vite.config 的 server.proxy）
 // baseUrl 留空：请求路径写完整后端路径 /api/v1/...，由 vite 代理原样转发，
 // 同时和 schema.d.ts 里的 paths 键（/api/v1/...）完全一致，类型才能匹配。
@@ -41,7 +55,8 @@ client.use({
     // HTTP 层错误（4xx/5xx）
     if (!response.ok) {
       if (response.status === 401) {
-        ElMessage({ type: 'warning', message: '登录已过期，请重新登录' })
+        // 与业务码 110002/110003 走同一套清态 + 跳转逻辑，避免只弹窗不跳登录页
+        handleAuthExpired(false)
       } else {
         ElMessage({ type: 'error', message: `请求失败（${response.status}）` })
       }
@@ -55,15 +70,8 @@ client.use({
     const data = (await response.clone().json()) as { code?: number; message?: string }
     if (typeof data.code === 'number' && data.code !== 200) {
       if (AUTH_ERROR_CODES.includes(data.code)) {
-        // 鉴权类错误：全局兜底——清登录态 + 跳登录页
-        useUserStore().clearAuth()
-        const wasAtLogin = isAtLogin()
-        redirectToLogin()
-        // 仅当用户「在业务页主动操作」触发失效时才提示一次；
-        // 若是「跳往/已处于登录页」则静默，避免「打开登录页就弹窗」的糟糕体验。
-        if (!wasAtLogin) {
-          ElMessage({ type: 'warning', message: '登录已过期，请重新登录' })
-        }
+        // 鉴权类错误：与 HTTP 401 走同一套清登录态 + 跳登录页兜底
+        handleAuthExpired()
       } else {
         ElMessage({ type: 'error', message: data.message ?? '请求失败' })
       }

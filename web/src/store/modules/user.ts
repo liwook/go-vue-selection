@@ -59,11 +59,14 @@ export const useUserStore = defineStore('User', () => {
     localStorage.removeItem('token')
   }
 
-  // 退出登录
+  // 退出登录：后端接口失败（网络异常 / 500 等）也要清本地态，避免用户卡在受限页面
   async function userLogout() {
-    const { data: res } = await client.POST('/api/v1/acl/index/logout')
-    if (res?.code !== 200) throw new Error(res?.message || '退出失败')
-    clearAuth()
+    try {
+      const { data: res } = await client.POST('/api/v1/acl/index/logout')
+      if (res?.code !== 200) throw new Error(res?.message || '退出失败')
+    } finally {
+      clearAuth()
+    }
   }
 
   return {

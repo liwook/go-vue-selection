@@ -46,10 +46,15 @@ const greeting = computed(() => {
 // 个人信息：跳到 layout 下 /profile（hidden: true，不出现在左侧菜单）
 const goProfile = () => router.push('/profile')
 
-// 退出登录：清 token/状态后主动跳回登录页
+// 退出登录：即使后端退出接口失败（store 已兜底清本地态），也一定跳回登录页
 const logout = async () => {
-  await userStore.userLogout()
-  await router.push('/login')
+  try {
+    await userStore.userLogout()
+  } finally {
+    void router.push('/login').catch(() => {
+      /* 已在登录页或导航被取消 */
+    })
+  }
 }
 </script>
 
