@@ -63,8 +63,7 @@
         :total="total"
         :page-sizes="[5, 10, 20]"
         layout="total, sizes, prev, pager, next"
-        @current-change="fetchList"
-        @size-change="fetchList"
+        @change="fetchList"
       />
     </el-card>
 
@@ -117,6 +116,7 @@
 
 <script setup lang="ts">
 import { Delete, View } from '@element-plus/icons-vue'
+import { ElMessage } from 'element-plus'
 import { ref } from 'vue'
 import { client } from '@/api/client'
 import type { components } from '@/api/schema'
@@ -149,16 +149,26 @@ async function openDetail(row: SkuInfo) {
 }
 
 async function onSale(row: SkuInfo) {
-  await client.PUT('/api/v1/product/sku/{skuId}/onsale', {
-    params: { path: { skuId: String(row.skuId) } },
-  })
-  fetchList()
+  try {
+    await client.PUT('/api/v1/product/sku/{skuId}/onsale', {
+      params: { path: { skuId: String(row.skuId) } },
+    })
+    ElMessage.success('上架成功')
+    await fetchList()
+  } catch {
+    /* 中间件已提示 */
+  }
 }
 
 async function cancelSale(row: SkuInfo) {
-  await client.PUT('/api/v1/product/sku/{skuId}/cancelsale', {
-    params: { path: { skuId: String(row.skuId) } },
-  })
-  fetchList()
+  try {
+    await client.PUT('/api/v1/product/sku/{skuId}/cancelsale', {
+      params: { path: { skuId: String(row.skuId) } },
+    })
+    ElMessage.success('下架成功')
+    await fetchList()
+  } catch {
+    /* 中间件已提示 */
+  }
 }
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { onMounted, ref } from 'vue'
+import { nextTick, onMounted, ref } from 'vue'
 import { client } from '@/api'
 import type { components } from '@/api/schema'
 import { useCrudTable } from '@/composables/useCrudTable'
@@ -75,7 +75,7 @@ const assignVisible = ref(false)
 const menuTree = ref<Menu[]>([])
 const checkedKeys = ref<string[]>([])
 const currentRoleId = ref('')
-const treeRef = ref()
+const treeRef = ref<{ setCheckedKeys: (keys: string[]) => void }>()
 
 // 递归收集所有 select===true 的 menuId（含父节点，后端去重）
 function collectSelected(nodes: Menu[] | undefined, acc: string[]): string[] {
@@ -96,6 +96,9 @@ async function openAssign(row: Role) {
     menuTree.value = tree
     checkedKeys.value = collectSelected(tree, [])
     assignVisible.value = true
+    // default-checked-keys 只在 el-tree 首次创建时生效；每次打开都要重设勾选
+    await nextTick()
+    treeRef.value?.setCheckedKeys(checkedKeys.value)
   } catch {
     /* 中间件已提示 */
   }
@@ -173,18 +176,17 @@ async function confirmAssign() {
         :total="total"
         :page-sizes="[5, 10, 20]"
         layout="prev, pager, next, jumper, ->, sizes, total"
-        @current-change="fetchList"
-        @size-change="fetchList"
+        @change="fetchList"
       />
     </el-card>
 
     <el-dialog v-model="dialogVisible" :title="title" width="40%">
       <el-form label-width="100px">
         <el-form-item label="角色名称">
-          <el-input v-model="(form as any).roleName" />
+          <el-input v-model="form.roleName" />
         </el-form-item>
         <el-form-item label="角色备注">
-          <el-input v-model="(form as any).remark" type="textarea" />
+          <el-input v-model="form.remark" type="textarea" />
         </el-form-item>
       </el-form>
       <template #footer>

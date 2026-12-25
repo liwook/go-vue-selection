@@ -36,6 +36,12 @@ export function useCrudTable<T extends object>(
   const title = ref('新增')
   const form = reactive<Partial<T>>({})
 
+  // 清空表单所有键：避免上次编辑残留的主键（userId/roleId/spuId）让「新增」误走 PUT
+  function clearForm() {
+    const target = form as Record<string, unknown>
+    for (const k of Object.keys(target)) delete target[k]
+  }
+
   async function fetchList() {
     loading.value = true
     try {
@@ -43,28 +49,33 @@ export function useCrudTable<T extends object>(
       const { data } = await listApi(pageNo.value, pageSize.value, keyword.value)
       list.value = data?.data?.records ?? []
       total.value = data?.data?.total ?? 0
+    } catch {
+      /* 中间件已提示错误，在此收敛避免未捕获 rejection */
     } finally {
       loading.value = false
     }
   }
 
-  function search() {
+  async function search() {
     pageNo.value = 1
-    fetchList()
+    await fetchList()
   }
-  function reset() {
+  async function reset() {
     keyword.value = ''
     pageNo.value = 1
-    fetchList()
+    await fetchList()
   }
   function openAdd(blank: Partial<T>) {
     title.value = '新增'
+    clearForm()
     Object.assign(form, blank)
     dialogVisible.value = true
   }
   function openEdit(row: T) {
     title.value = '编辑'
-    Object.assign(form, row)
+    clearForm()
+    // JSON 深拷贝：弹窗内改动（含嵌套数组/对象）不会即时污染表格行数据
+    Object.assign(form, JSON.parse(JSON.stringify(row)) as Partial<T>)
     dialogVisible.value = true
   }
   async function save() {
@@ -74,7 +85,7 @@ export function useCrudTable<T extends object>(
       await saveApi(form as Partial<T>)
       ElMessage.success('操作成功')
       dialogVisible.value = false
-      fetchList()
+      await fetchList()
     } catch {
       /* 中间件已 ElMessage.error，仅阻止后续流程 */
     }
@@ -84,7 +95,7 @@ export function useCrudTable<T extends object>(
       await removeApi(row)
       ElMessage.success('删除成功')
       if (list.value.length === 1 && pageNo.value > 1) pageNo.value--
-      fetchList()
+      await fetchList()
     } catch {
       /* 中间件已提示错误 */
     }

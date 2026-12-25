@@ -123,7 +123,8 @@ function openAdd() {
   dialogVisible.value = true
 }
 function openEdit(row: Attr) {
-  form.value = { ...row, attrValueList: [...(row.attrValueList ?? [])] }
+  // JSON 深拷贝：避免编辑属性值时直接改动表格行内对象（取消后也会残留）
+  form.value = JSON.parse(JSON.stringify(row)) as Partial<Attr>
   title.value = '修改属性'
   dialogVisible.value = true
 }

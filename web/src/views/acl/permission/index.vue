@@ -22,21 +22,27 @@ async function fetchMenu() {
 
 onMounted(fetchMenu)
 
+// 清空表单所有键，避免上次编辑残留的 menuId / children 影响新增或提交
+function clearForm() {
+  for (const k of Object.keys(form)) delete form[k]
+}
+
 function openAdd(parent?: Menu) {
   title.value = '新增'
+  clearForm()
   Object.assign(form, {
-    menuId: undefined,
     code: '',
     name: '',
     level: parent ? (parent.level ?? 0) + 1 : 1,
-    parentId: parent ? (parent.menuId ?? '') : 0,
+    parentId: parent ? (parent.menuId ?? '') : '',
   } as Partial<Menu>)
   dialogVisible.value = true
 }
 
 function openEdit(row: Menu) {
   title.value = '编辑'
-  Object.assign(form, row)
+  clearForm()
+  Object.assign(form, JSON.parse(JSON.stringify(row)) as Partial<Menu>)
   dialogVisible.value = true
 }
 
@@ -52,7 +58,7 @@ async function save() {
           code: form.code ?? '',
           name: form.name ?? '',
           level: form.level ?? 1,
-          parentId: String(form.parentId ?? 0),
+          parentId: String(form.parentId || 0),
         },
       })
     } else {
@@ -62,13 +68,13 @@ async function save() {
           code: form.code ?? '',
           name: form.name ?? '',
           level: form.level ?? 1,
-          parentId: String(form.parentId ?? 0),
+          parentId: String(form.parentId || 0),
         },
       })
     }
     ElMessage.success('操作成功')
     dialogVisible.value = false
-    fetchMenu()
+    await fetchMenu()
   } catch {
     /* 中间件已提示 */
   }
@@ -83,7 +89,7 @@ async function removeMenu(row: Menu) {
       params: { path: { permissionId: row.menuId ?? '' } },
     })
     ElMessage.success('删除成功')
-    fetchMenu()
+    await fetchMenu()
   } catch {
     /* 用户取消或接口失败（中间件已提示），流程终止 */
   }
@@ -141,16 +147,16 @@ async function removeMenu(row: Menu) {
     <el-dialog v-model="dialogVisible" :title="title" width="40%">
       <el-form label-width="100px">
         <el-form-item label="菜单名">
-          <el-input v-model="(form as any).name" />
+          <el-input v-model="form.name" />
         </el-form-item>
         <el-form-item label="权限值(code)">
-          <el-input v-model="(form as any).code" />
+          <el-input v-model="form.code" />
         </el-form-item>
         <el-form-item label="层级">
-          <el-input v-model="(form as any).level" type="number" />
+          <el-input v-model="form.level" type="number" />
         </el-form-item>
         <el-form-item label="父级ID">
-          <el-input v-model="(form as any).parentId" type="number" />
+          <el-input v-model="form.parentId" placeholder="根菜单填 0" />
         </el-form-item>
       </el-form>
       <template #footer>

@@ -35,8 +35,7 @@
         :total="total"
         :page-sizes="[5, 10, 20]"
         layout="total, sizes, prev, pager, next"
-        @current-change="fetchList"
-        @size-change="fetchList"
+        @change="fetchList"
       />
     </el-card>
 
@@ -73,6 +72,7 @@
 <script setup lang="ts">
 import { Delete, Edit, Plus } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
+import { onMounted } from 'vue'
 import { client } from '@/api/client'
 import type { components } from '@/api/schema'
 import { useCrudTable } from '@/composables/useCrudTable'
@@ -128,5 +128,5 @@ function beforeLogoUpload(raw: File) {
   return true
 }
 
-fetchList()
+onMounted(fetchList)
 </script>

@@ -46,8 +46,7 @@
         :total="total"
         :page-sizes="[5, 10, 20]"
         layout="total, sizes, prev, pager, next"
-        @current-change="fetchList"
-        @size-change="fetchList"
+        @change="fetchList"
       />
     </el-card>
 

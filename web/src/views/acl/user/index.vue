@@ -159,21 +159,20 @@ async function confirmAssign() {
         :total="total"
         :page-sizes="[5, 10, 20]"
         layout="prev, pager, next, jumper, ->, sizes, total"
-        @current-change="fetchList"
-        @size-change="fetchList"
+        @change="fetchList"
       />
     </el-card>
 
     <el-dialog v-model="dialogVisible" :title="title" width="40%">
       <el-form label-width="100px">
         <el-form-item label="用户名">
-          <el-input v-model="(form as any).username" :disabled="title === '编辑'" />
+          <el-input v-model="form.username" :disabled="title === '编辑'" />
         </el-form-item>
         <el-form-item label="用户昵称">
-          <el-input v-model="(form as any).name" />
+          <el-input v-model="form.name" />
         </el-form-item>
         <el-form-item v-if="title === '新增'" label="密码">
-          <el-input v-model="(form as any).password" type="password" />
+          <el-input v-model="form.password" type="password" />
         </el-form-item>
       </el-form>
       <template #footer>
